@@ -12,6 +12,11 @@
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Manrope', 'sans-serif'],
+                        display: ['Manrope', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Manrope', 'monospace'],
+                    },
                     colors: {
                         emerald: {
                             500: '#10b981',
@@ -27,10 +32,10 @@
     <!-- FontAwesome CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
     
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Google Fonts: Manrope (Headings & Scores) + Inter (UI & Body) + JetBrains Mono (Tabular Stats) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Firebase JS SDK (v10 compat mode) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -38,7 +43,16 @@
 
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+        h1, h2, h3, h4, .font-display, .font-black, .font-extrabold {
+            font-family: 'Manrope', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', 'Manrope', monospace;
+            font-variant-numeric: tabular-nums;
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
