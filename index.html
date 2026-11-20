@@ -78,32 +78,32 @@
             <div class="flex items-center justify-between h-20">
                 
                 <!-- Logo & League Title -->
-                <div class="flex items-center gap-3 sm:gap-4">
+                <div class="flex items-center gap-3 sm:gap-4 cursor-pointer" onclick="switchTab('matches')">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-500/20 text-white font-black text-xl tracking-wider">
                         SUU
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white">
+                            <h1 class="text-base sm:text-xl font-black tracking-tight text-slate-900 dark:text-white">
                                 FC SUU FUTSAL LEAGUE
                             </h1>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">2026 он</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">2026 он</span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400 font-medium hidden sm:block">Компанийн дотоод футзалын тэмцээн</p>
                     </div>
                 </div>
 
-                <!-- Right Action Bar (Status, Theme Toggle, Admin) -->
+                <!-- Right Action Bar (Status, Theme Toggle, Scorekeeper, Admin) -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <!-- Live Sync Status Badge -->
                     <div id="syncStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                         <span id="syncStatusText" class="hidden md:inline">Уншиж байна...</span>
                     </div>
 
                     <!-- Theme Toggle -->
                     <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-all" title="Сэдэв солих">
-                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                        <i id="themeIcon" class="fa-solid fa-sun"></i>
                     </button>
 
                     <!-- Scorekeeper / Referee Access Button -->
@@ -149,7 +149,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Тэмцээний хуваарь & Үр дүн</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Тойргийн системээр (Play-off байхгүй) • 3:0 шууд дуусахгүй цагаа дуусгаж тоглоно</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Нийт 8 тойрог • 1 тойрогт 3 баг ирж тойргоор тоглоно, 1 баг өнжинө • 8 тойргийн дараа аварга тодорно</p>
                 </div>
                 
                 <!-- Filter Pills -->
@@ -161,8 +161,22 @@
                 </div>
             </div>
 
-            <!-- Matches List Grid -->
-            <div id="matchesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 8-Round Attendance & Resting Schedule Overview -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <h3 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-user text-emerald-500"></i>
+                        8 Тойргийн ирц ба өнжих багийн хуваарь
+                    </h3>
+                    <span class="text-[11px] text-slate-400">Баг бүр 6 тойрогт оролцож (12 тоглолт), 2 тойрогт өнжинө</span>
+                </div>
+                <div id="roundAttendanceGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    <!-- Dynamic 8-round attendance/rest cards -->
+                </div>
+            </div>
+
+            <!-- Matches List Grouped by Round -->
+            <div id="matchesContainer" class="space-y-6">
                 <!-- Matches rendered dynamically -->
             </div>
         </section>
@@ -215,7 +229,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Мэргэн буучид</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Тэмцээнд хамгийн олон гоол оруулсан тоглогчид</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Тэмцээнд хамгийн олон гоол оруулсан тоглогчид (Авто гоол тооцохгүй)</p>
                 </div>
                 
                 <div class="flex items-center gap-3">
@@ -264,7 +278,7 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white">Тоглогчдын нэгдсэн жагсаалт</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Нийт 31 тоглогчийн албан тушаал, тоглох байрлал</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" id="totalPlayersSubtitle">Нийт 31 тоглогчийн албан тушаал, тоглох байрлал</p>
                     </div>
 
                     <!-- Filter Controls -->
@@ -275,10 +289,10 @@
                         </div>
                         <select id="teamFilter" onchange="filterPlayers()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
                             <option value="ALL">Бүх багууд</option>
-                            <option value="Team 1">Team 1 (Хар)</option>
-                            <option value="Team 2">Team 2 (Цагаан)</option>
-                            <option value="Team 3">Team 3 (Цэнхэр)</option>
-                            <option value="Team 4">Team 4 (Улаан)</option>
+                            <option value="Team 1">⚫ Team 1</option>
+                            <option value="Team 2">⚪ Team 2</option>
+                            <option value="Team 3">🔵 Team 3</option>
+                            <option value="Team 4">🔴 Team 4</option>
                         </select>
                         <select id="posFilter" onchange="filterPlayers()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
                             <option value="ALL">Бүх байрлал</option>
@@ -393,30 +407,30 @@
                 </h3>
                 <div class="space-y-3">
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-zinc-800 dark:bg-zinc-300"></span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 1 (Хар) бооцоо</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base leading-none">⚫</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 1 бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-slate-400"></span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 2 (Цагаан) бооцоо</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base leading-none">⚪</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 2 бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-blue-600"></span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 3 (Цэнхэр) бооцоо</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base leading-none">🔵</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 3 бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-red-600"></span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 4 (Улаан) бооцоо</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base leading-none">🔴</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 4 бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
@@ -691,7 +705,7 @@
                         <i class="fa-solid fa-rotate-left mr-1"></i> Анхны FC SUU дата сэргээх
                     </button>
                     <button onclick="confirmClearData()" class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/20 text-xs font-bold transition-all">
-                        <i class="fa-solid fa-trash mr-1"></i> Бүх өгөгдлийг цэвэрлэх
+                        <i class="fa-solid fa-trash mr-1"></i> Бүх оноог 0:0 болгох
                     </button>
                 </div>
                 <button onclick="closeModal('adminDashboardModal')" class="px-5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-xs">
@@ -729,28 +743,27 @@
             measurementId: "G-SBEP2X9FJ1"
         };
 
-        // Initialize Firebase Compat
         let db = null;
         let isFirestoreActive = false;
-        let isPermissionDenied = false;
 
         try {
-            if (!firebase.apps.length) {
-                firebase.initializeApp(firebaseConfig);
+            if (typeof firebase !== 'undefined') {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                db = firebase.firestore();
+                db.settings({ experimentalForceLongPolling: true });
             }
-            db = firebase.firestore();
-            // Prevent WebChannel connection warnings in restricted browsers/iframes
-            db.settings({ experimentalForceLongPolling: true });
         } catch (e) {
             console.warn("Firebase Init Warning:", e);
         }
 
-        // 2. DEFAULT DATA (FC SUU EXCEL DATA)
+        // 2. DEFAULT DATA (FC SUU EXCEL DATA + DEMO MATCH RESULTS)
         const DEFAULT_TEAMS = [
             {
                 id: "Team 1",
                 name: "Team 1",
-                colorLabel: "Хар",
+                colorLabel: "⚫",
                 bgGradient: "from-slate-900 to-zinc-900 border-zinc-700",
                 badgeBg: "bg-zinc-800 text-zinc-200 border-zinc-600",
                 captain: "Идэр, Шийлэг (Борлуулагч)"
@@ -758,7 +771,7 @@
             {
                 id: "Team 2",
                 name: "Team 2",
-                colorLabel: "Цагаан",
+                colorLabel: "⚪",
                 bgGradient: "from-slate-800 to-slate-900 border-slate-500",
                 badgeBg: "bg-slate-100 text-slate-900 border-slate-300",
                 captain: "Нэмэхбаяр"
@@ -766,7 +779,7 @@
             {
                 id: "Team 3",
                 name: "Team 3",
-                colorLabel: "Цэнхэр",
+                colorLabel: "🔵",
                 bgGradient: "from-blue-950/60 to-slate-900 border-blue-800",
                 badgeBg: "bg-blue-600 text-white border-blue-400",
                 captain: "Б.Гантулга (CEO)"
@@ -774,7 +787,7 @@
             {
                 id: "Team 4",
                 name: "Team 4",
-                colorLabel: "Улаан",
+                colorLabel: "🔴",
                 bgGradient: "from-red-950/60 to-slate-900 border-red-800",
                 badgeBg: "bg-red-600 text-white border-red-400",
                 captain: "Баттулга (Ээлжийн дарга)"
@@ -782,7 +795,7 @@
         ];
 
         const DEFAULT_PLAYERS = [
-            // TEAM 1
+            // Team 1
             { id: 1, name: "Идэр, Шийлэг", teamId: "Team 1", title: "Борлуулагч", number: "-", position: "-", isCaptain: true },
             { id: 2, name: "Оюунбилэг Тэмүүлэн", teamId: "Team 1", title: "Сип оператор", number: "2", position: "Хаалгагч", isCaptain: false },
             { id: 3, name: "Гүрсэд Баасандаш", teamId: "Team 1", title: "Сошиал медиа хариуцсан менежер", number: "2", position: "Довтлогч", isCaptain: false },
@@ -791,8 +804,7 @@
             { id: 6, name: "Мэндсайхан Мөнхсайхан", teamId: "Team 1", title: "Хөргөлтийн техникч", number: "16", position: "Хамгаалагч", isCaptain: false },
             { id: 7, name: "Дорж Хүрэлмөнх", teamId: "Team 1", title: "Мастер", number: "27", position: "Хамгаалагч", isCaptain: false },
             { id: 8, name: "Дүүрэнжаргал", teamId: "Team 1", title: "Жолооч туслах", number: "-", position: "-", isCaptain: false },
-
-            // TEAM 2
+            // Team 2
             { id: 9, name: "Нэмэхбаяр", teamId: "Team 2", title: "-", number: "-", position: "-", isCaptain: true },
             { id: 10, name: "Бямбазаяа Амгаланбаатар", teamId: "Team 2", title: "Лаборант", number: "7", position: "Довтлогч", isCaptain: false },
             { id: 11, name: "Батнасан Галбадрах", teamId: "Team 2", title: "Судлагааны менежер", number: "15", position: "Хамгаалагч", isCaptain: false },
@@ -801,8 +813,7 @@
             { id: 14, name: "Ганхуяг Уранболд", teamId: "Team 2", title: "Инженер", number: "20", position: "Хамгаалагч", isCaptain: false },
             { id: 15, name: "Мөнхтулга", teamId: "Team 2", title: "Аппаратчин", number: "-", position: "-", isCaptain: false },
             { id: 16, name: "Батэрдэнэ", teamId: "Team 2", title: "Жолооч", number: "-", position: "-", isCaptain: false },
-
-            // TEAM 3
+            // Team 3
             { id: 17, name: "Б.Гантулга", teamId: "Team 3", title: "CEO", number: "-", position: "-", isCaptain: true },
             { id: 18, name: "Гомбодоо Гантулга", teamId: "Team 3", title: "Борлуулагч", number: "8", position: "Довтлогч", isCaptain: false },
             { id: 19, name: "Пүрэвжал Баярмагнай", teamId: "Team 3", title: "Жолооч", number: "19", position: "Довтлогч", isCaptain: false },
@@ -811,8 +822,7 @@
             { id: 22, name: "Гарамжав", teamId: "Team 3", title: "Борлуулалтын менежер", number: "-", position: "-", isCaptain: false },
             { id: 23, name: "Баасанцогт", teamId: "Team 3", title: "-", number: "-", position: "-", isCaptain: false },
             { id: 24, name: "Мэргэн", teamId: "Team 3", title: "ТЛА жолооч", number: "-", position: "-", isCaptain: false },
-
-            // TEAM 4
+            // Team 4
             { id: 25, name: "Баттулга", teamId: "Team 4", title: "Ээлжийн дарга", number: "-", position: "-", isCaptain: true },
             { id: 26, name: "Энхмөнх Ганзул", teamId: "Team 4", title: "Борлуулагч", number: "15", position: "Хамгаалагч", isCaptain: false },
             { id: 27, name: "Эрдэнэжамц Мөнх-Ирээдүй", teamId: "Team 4", title: "Борлуулагч", number: "33", position: "Довтлогч", isCaptain: false },
@@ -823,6 +833,7 @@
         ];
 
         const DEFAULT_MATCHES = [
+            // 1-р тойрог: Ирэх (Team 1, Team 2, Team 3) | Өнжих: Team 4
             {
                 id: "M1",
                 round: "1-р тойрог",
@@ -831,51 +842,55 @@
                 homeScore: 3,
                 awayScore: 2,
                 status: "finished",
-                time: "19:00",
+                time: "18:00",
                 venue: "Футзал заал",
                 scorers: [
                     { playerId: 3, teamId: "Team 1", goals: 2, isOwnGoal: false },
                     { playerId: 2, teamId: "Team 1", goals: 1, isOwnGoal: false },
-                    { playerId: 10, teamId: "Team 2", goals: 2, isOwnGoal: false }
+                    { playerId: 10, teamId: "Team 2", goals: 1, isOwnGoal: false },
+                    { playerId: 13, teamId: "Team 2", goals: 1, isOwnGoal: false }
                 ],
                 cards: []
             },
             {
                 id: "M2",
                 round: "1-р тойрог",
-                homeTeamId: "Team 3",
-                awayTeamId: "Team 4",
-                homeScore: 4,
-                awayScore: 1,
+                homeTeamId: "Team 2",
+                awayTeamId: "Team 3",
+                homeScore: 2,
+                awayScore: 4,
                 status: "finished",
-                time: "19:30",
+                time: "18:30",
                 venue: "Футзал заал",
                 scorers: [
+                    { playerId: 10, teamId: "Team 2", goals: 1, isOwnGoal: false },
+                    { playerId: 14, teamId: "Team 2", goals: 1, isOwnGoal: false },
                     { playerId: 18, teamId: "Team 3", goals: 2, isOwnGoal: false },
                     { playerId: 19, teamId: "Team 3", goals: 1, isOwnGoal: false },
-                    { playerId: 21, teamId: "Team 3", goals: 1, isOwnGoal: false },
-                    { playerId: 27, teamId: "Team 4", goals: 1, isOwnGoal: false }
+                    { playerId: 21, teamId: "Team 3", goals: 1, isOwnGoal: false }
                 ],
                 cards: []
             },
             {
                 id: "M3",
-                round: "2-р тойрог",
+                round: "1-р тойрог",
                 homeTeamId: "Team 1",
                 awayTeamId: "Team 3",
                 homeScore: 2,
                 awayScore: 2,
                 status: "finished",
-                time: "20:00",
+                time: "19:00",
                 venue: "Футзал заал",
                 scorers: [
                     { playerId: 3, teamId: "Team 1", goals: 1, isOwnGoal: false },
                     { playerId: 4, teamId: "Team 1", goals: 1, isOwnGoal: false },
                     { playerId: 18, teamId: "Team 3", goals: 1, isOwnGoal: false },
-                    { playerId: 20, teamId: "Team 3", goals: 1, isOwnGoal: false }
+                    { playerId: 21, teamId: "Team 3", goals: 1, isOwnGoal: false }
                 ],
                 cards: []
             },
+
+            // 2-р тойрог: Ирэх (Team 1, Team 2, Team 4) | Өнжих: Team 3
             {
                 id: "M4",
                 round: "2-р тойрог",
@@ -884,62 +899,103 @@
                 homeScore: 1,
                 awayScore: 3,
                 status: "finished",
-                time: "20:30",
+                time: "18:00",
                 venue: "Футзал заал",
                 scorers: [
                     { playerId: 13, teamId: "Team 2", goals: 1, isOwnGoal: false },
                     { playerId: 27, teamId: "Team 4", goals: 2, isOwnGoal: false },
-                    { playerId: 28, teamId: "Team 4", goals: 1, isOwnGoal: false }
+                    { playerId: 29, teamId: "Team 4", goals: 1, isOwnGoal: false }
                 ],
                 cards: []
             },
             {
                 id: "M5",
-                round: "3-р тойрог",
+                round: "2-р тойрог",
                 homeTeamId: "Team 1",
                 awayTeamId: "Team 4",
-                homeScore: 0,
-                awayScore: 0,
-                status: "scheduled",
-                time: "21:00",
+                homeScore: 3,
+                awayScore: 3,
+                status: "finished",
+                time: "18:30",
                 venue: "Футзал заал",
-                scorers: [],
+                scorers: [
+                    { playerId: 3, teamId: "Team 1", goals: 2, isOwnGoal: false },
+                    { playerId: 7, teamId: "Team 1", goals: 1, isOwnGoal: false },
+                    { playerId: 27, teamId: "Team 4", goals: 1, isOwnGoal: false },
+                    { playerId: 28, teamId: "Team 4", goals: 1, isOwnGoal: false },
+                    { playerId: 26, teamId: "Team 4", goals: 1, isOwnGoal: false }
+                ],
                 cards: []
             },
             {
                 id: "M6",
-                round: "3-р тойрог",
-                homeTeamId: "Team 2",
-                awayTeamId: "Team 3",
-                homeScore: 0,
-                awayScore: 0,
-                status: "scheduled",
-                time: "21:30",
+                round: "2-р тойрог",
+                homeTeamId: "Team 1",
+                awayTeamId: "Team 2",
+                homeScore: 2,
+                awayScore: 1,
+                status: "finished",
+                time: "19:00",
                 venue: "Футзал заал",
-                scorers: [],
+                scorers: [
+                    { playerId: 1, teamId: "Team 1", goals: 1, isOwnGoal: false },
+                    { playerId: 3, teamId: "Team 1", goals: 1, isOwnGoal: false },
+                    { playerId: 10, teamId: "Team 2", goals: 1, isOwnGoal: false }
+                ],
                 cards: []
-            }
+            },
+
+            // 3-р тойрог: Ирэх (Team 1, Team 3, Team 4) | Өнжих: Team 2
+            { id: "M7", round: "3-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M8", round: "3-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M9", round: "3-р тойрог", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+
+            // 4-р тойрог: Ирэх (Team 2, Team 3, Team 4) | Өнжих: Team 1
+            { id: "M10", round: "4-р тойрог", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M11", round: "4-р тойрог", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M12", round: "4-р тойрог", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+
+            // 5-р тойрог: Ирэх (Team 1, Team 2, Team 3) | Өнжих: Team 4
+            { id: "M13", round: "5-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M14", round: "5-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M15", round: "5-р тойрог", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+
+            // 6-р тойрог: Ирэх (Team 1, Team 2, Team 4) | Өнжих: Team 3
+            { id: "M16", round: "6-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M17", round: "6-р тойрог", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M18", round: "6-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+
+            // 7-р тойрог: Ирэх (Team 1, Team 3, Team 4) | Өнжих: Team 2
+            { id: "M19", round: "7-р тойрог", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M20", round: "7-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M21", round: "7-р тойрог", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+
+            // 8-р тойрог: Ирэх (Team 2, Team 3, Team 4) | Өнжих: Team 1
+            { id: "M22", round: "8-р тойрог", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M23", round: "8-р тойрог", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
+            { id: "M24", round: "8-р тойрог", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] }
         ];
 
-        // 3. STATE MANAGEMENT & LOCAL STORAGE CACHE
-        const LOCAL_STORAGE_KEY = 'fc_suu_futsal_state_v3';
+        // 3. APPLICATION STATE & STORAGE SYNC
+        const LOCAL_STORAGE_KEY = 'fc_suu_futsal_state_v4';
         let activeRoundFilter = 'ALL';
         let tempFormScorers = [];
         let tempFormCards = [];
 
-        function loadStateFromLocalStorage() {
+        function loadInitialLocalState() {
             try {
                 const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && Array.isArray(parsed.teams) && parsed.teams.length > 0) {
+                    if (parsed && parsed.schemaVersion === 4 && Array.isArray(parsed.teams) && parsed.teams.length > 0) {
                         return parsed;
                     }
                 }
             } catch (e) {
-                console.warn("LocalStorage read warning:", e);
+                console.warn("LocalStorage read error:", e);
             }
             return {
+                schemaVersion: 4,
                 teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
                 players: JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
                 matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
@@ -947,277 +1003,242 @@
             };
         }
 
-        function saveStateToLocalStorage() {
-            try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-            } catch (e) {
-                console.warn("LocalStorage write warning:", e);
+        let appState = loadInitialLocalState();
+// ... existing code ... -->
+        function saveStateToFirestore() {
+            appState.schemaVersion = 4;
+            appState.updatedAt = new Date().toISOString();
+            saveStateToLocal();
+            renderAll();
+
+            if (db) {
+                db.collection('fc_suu_league').doc('main_state').set(appState)
+                    .then(() => {
+                        isFirestoreActive = true;
+                        updateSyncBadge('online', 'Шууд холбогдсон');
+                    })
+                    .catch(err => {
+                        console.warn("Firestore save fallback to local:", err.message);
+                        updateSyncBadge('offline', 'Локал горим');
+                    });
             }
         }
 
-        let appState = loadStateFromLocalStorage();
-
-        document.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            renderAllViews();
-            initFirestoreSubscription();
-            checkDirectAccessHash();
-        });
-
-        function checkDirectAccessHash() {
-            const hash = window.location.hash.toLowerCase();
-            const params = new URLSearchParams(window.location.search);
-            const mode = (params.get('mode') || '').toLowerCase();
-            if (hash === '#score' || hash === '#ref' || mode === 'score' || mode === 'ref') {
-                openRefModal();
-            } else if (hash === '#admin' || mode === 'admin') {
-                openAdminModal();
-            }
-        }
-
-        function copyScorekeeperLink(btnElem) {
-            const baseUrl = window.location.origin + window.location.pathname;
-            const shareUrl = `${baseUrl}#score`;
-            const tempInput = document.createElement('input');
-            tempInput.value = shareUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            if (btnElem) {
-                const originalHTML = btnElem.innerHTML;
-                btnElem.innerHTML = '<i class="fa-solid fa-check"></i> <span>Хуулагдлаа!</span>';
-                setTimeout(() => { btnElem.innerHTML = originalHTML; }, 2000);
-            }
-        }
-
-        function updateSyncBadge(status, text) {
-            const badge = document.getElementById('syncStatusBadge');
-            const label = document.getElementById('syncStatusText');
-            if (!badge || !label) return;
-
-            if (status === 'online') {
-                badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span id="syncStatusText" class="hidden md:inline">${text}</span>`;
-            } else if (status === 'error') {
-                badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20";
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span><span id="syncStatusText" class="hidden md:inline">${text}</span>`;
-            } else {
-                badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20";
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span id="syncStatusText" class="hidden md:inline">${text}</span>`;
-            }
-        }
-
-        function initFirestoreSubscription() {
+        function initFirestoreSync() {
             if (!db) {
-                updateSyncBadge('offline', 'Офлайн горим');
+                updateSyncBadge('offline', 'Локал горим');
                 return;
             }
-            try {
-                const docRef = db.collection('fc_suu_league').doc('main_state_2026');
-                docRef.onSnapshot((docSnap) => {
-                    isFirestoreActive = true;
-                    isPermissionDenied = false;
-                    updateSyncBadge('online', 'Шууд холбогдсон');
 
-                    if (docSnap.exists) {
-                        const remoteData = docSnap.data();
-                        if (remoteData && Array.isArray(remoteData.teams) && remoteData.teams.length > 0) {
-                            appState = {
-                                teams: remoteData.teams,
-                                players: remoteData.players || DEFAULT_PLAYERS,
-                                matches: remoteData.matches || DEFAULT_MATCHES,
-                                updatedAt: remoteData.updatedAt || new Date().toISOString()
-                            };
-                            saveStateToLocalStorage();
-                            renderAllViews();
-                        }
+            const docRef = db.collection('fc_suu_league').doc('main_state');
+            docRef.onSnapshot((docSnap) => {
+                isFirestoreActive = true;
+                updateSyncBadge('online', 'Шууд холбогдсон');
+                if (docSnap.exists) {
+                    const data = docSnap.data();
+                    if (data && data.schemaVersion === 4 && Array.isArray(data.teams) && data.teams.length > 0) {
+                        appState = {
+                            schemaVersion: 4,
+                            teams: data.teams,
+                            players: data.players || DEFAULT_PLAYERS,
+                            matches: data.matches || DEFAULT_MATCHES,
+                            updatedAt: data.updatedAt || new Date().toISOString()
+                        };
+                        saveStateToLocal();
+                        renderAll();
                     } else {
-                        saveStateToFirestore();
+                        // Sync new 8-round (24-match) schedule into Firestore
+                        appState = {
+                            schemaVersion: 4,
+                            teams: (data && Array.isArray(data.teams) && data.teams.length > 0) ? data.teams : JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
+                            players: (data && Array.isArray(data.players) && data.players.length > 0) ? data.players : JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
+                            matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
+                            updatedAt: new Date().toISOString()
+                        };
+                        saveStateToLocal();
+                        renderAll();
+                        docRef.set(appState).catch(() => {});
                     }
-                }, (error) => {
-                    console.warn("Firestore listener fallback:", error.code);
-                    if (error.code === 'permission-denied') {
-                        isPermissionDenied = true;
-                        updateSyncBadge('offline', 'Локал горим (Rules хаалттай)');
-                    } else {
-                        updateSyncBadge('offline', 'Локал горим');
-                    }
-                });
-            } catch (e) {
+                } else {
+                    docRef.set(appState).catch(() => {});
+                }
+            }, (error) => {
+                console.warn("Firestore listener fallback:", error.message);
                 updateSyncBadge('offline', 'Локал горим');
-            }
-        }
-
-        async function saveStateToFirestore() {
-            appState.updatedAt = new Date().toISOString();
-            saveStateToLocalStorage();
-            renderAllViews();
-
-            if (!db || isPermissionDenied) return;
-            try {
-                await db.collection('fc_suu_league').doc('main_state_2026').set(appState);
-            } catch (e) {
-                console.warn("Firestore save fallback:", e);
-            }
-        }
-
-        // 4. THEME & NAVIGATION
-        function initTheme() {
-            const savedTheme = localStorage.getItem('fc_suu_theme');
-            const html = document.documentElement;
-            const icon = document.getElementById('themeIcon');
-            if (savedTheme === 'light') {
-                html.classList.remove('dark');
-                if (icon) icon.className = 'fa-solid fa-sun';
-            } else {
-                html.classList.add('dark');
-                if (icon) icon.className = 'fa-solid fa-moon';
-            }
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const icon = document.getElementById('themeIcon');
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                localStorage.setItem('fc_suu_theme', 'light');
-                if (icon) icon.className = 'fa-solid fa-sun';
-            } else {
-                html.classList.add('dark');
-                localStorage.setItem('fc_suu_theme', 'dark');
-                if (icon) icon.className = 'fa-solid fa-moon';
-            }
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all flex items-center gap-2 whitespace-nowrap";
             });
-
-            const targetView = document.getElementById(`view-${tabId}`);
-            const targetBtn = document.getElementById(`tab-${tabId}`);
-            if (targetView) targetView.classList.remove('hidden');
-            if (targetBtn) {
-                targetBtn.className = "tab-btn px-4 py-2 rounded-xl transition-all flex items-center gap-2 whitespace-nowrap bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
-            }
+        }
+// ... existing code ... -->
+        // 5A. RENDER MATCHES (Grouped by Round with Attending & Resting Teams)
+        function getRoundAttendanceInfo(roundMatches) {
+            const attendingIdsSet = new Set();
+            roundMatches.forEach(m => {
+                if (m.homeTeamId) attendingIdsSet.add(m.homeTeamId);
+                if (m.awayTeamId) attendingIdsSet.add(m.awayTeamId);
+            });
+            const attendingTeams = appState.teams.filter(t => attendingIdsSet.has(t.id));
+            const restingTeams = appState.teams.filter(t => !attendingIdsSet.has(t.id));
+            return { attendingTeams, restingTeams };
         }
 
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-        }
-
-        // 5. RENDER ALL PUBLIC VIEWS
-        function renderAllViews() {
-            renderMatches();
-            renderStandings();
-            renderScorers();
-            renderTeams();
-            filterPlayers();
-        }
-
-        function getTeamById(id) {
-            return appState.teams.find(t => t.id === id) || { id, name: id, colorLabel: '', badgeBg: 'bg-slate-700 text-white' };
-        }
-
-        function getPlayerById(id) {
-            return appState.players.find(p => Number(p.id) === Number(id)) || null;
-        }
-
-        function getTeamAccentHex(teamId) {
-            if (teamId === 'Team 1') return '#27272a';
-            if (teamId === 'Team 2') return '#94a3b8';
-            if (teamId === 'Team 3') return '#2563eb';
-            if (teamId === 'Team 4') return '#dc2626';
-            return '#10b981';
-        }
-
-        // 5A. RENDER MATCHES
         function renderMatches() {
+            const container = document.getElementById('matchesContainer');
             const filterContainer = document.getElementById('roundFilterContainer');
-            const matchesContainer = document.getElementById('matchesContainer');
-            if (!filterContainer || !matchesContainer) return;
+            const attendanceGrid = document.getElementById('roundAttendanceGrid');
+            if (!container || !filterContainer) return;
 
-            const rounds = ['ALL', ...new Set(appState.matches.map(m => m.round))];
+            const rounds = ['ALL', ...Array.from(new Set(appState.matches.map(m => m.round)))];
             filterContainer.innerHTML = rounds.map(r => {
-                const isActive = activeRoundFilter === r;
-                const label = r === 'ALL' ? 'Бүгд' : r;
+                const label = r === 'ALL' ? 'Бүгд (8 тойрог)' : r;
+                const active = activeRoundFilter === r;
                 return `
-                    <button onclick="setRoundFilter('${r}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-                        isActive
+                    <button onclick="setRoundFilter('${r}')" class="px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                        active
                             ? 'bg-emerald-600 text-white shadow-sm'
                             : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40'
-                    }">${label}</button>
+                    }">
+                        ${label}
+                    </button>
                 `;
             }).join('');
 
-            const filtered = activeRoundFilter === 'ALL'
-                ? appState.matches
-                : appState.matches.filter(m => m.round === activeRoundFilter);
+            // Render 8-Round Attendance & Resting Summary Grid
+            const allRoundsOnly = Array.from(new Set(appState.matches.map(m => m.round)));
+            if (attendanceGrid) {
+                attendanceGrid.innerHTML = allRoundsOnly.map(roundName => {
+                    const rMatches = appState.matches.filter(m => m.round === roundName);
+                    const { attendingTeams, restingTeams } = getRoundAttendanceInfo(rMatches);
+                    const isSelected = activeRoundFilter === roundName;
+                    const allDone = rMatches.length > 0 && rMatches.every(m => m.status === 'finished');
 
-            if (filtered.length === 0) {
-                matchesContainer.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Тоглолтын хуваарь одоогоор хоосон байна.</div>`;
+                    const attendingText = attendingTeams.map(t => `${normalizeTeamColorEmoji(t)} ${t.name}`).join(' • ');
+                    const restingText = restingTeams.length > 0
+                        ? restingTeams.map(t => `${normalizeTeamColorEmoji(t)} ${t.name}`).join(', ')
+                        : 'Байхгүй';
+
+                    return `
+                        <div onclick="setRoundFilter('${isSelected ? 'ALL' : roundName}')" class="cursor-pointer p-3 rounded-xl border transition-all ${
+                            isSelected
+                                ? 'bg-emerald-500/10 border-emerald-500/50 shadow-sm'
+                                : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/40'
+                        }">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-black text-emerald-600 dark:text-emerald-400">${roundName}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                    allDone
+                                        ? 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                                        : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                                }">${allDone ? 'Дууссан' : 'Товлогдсон'}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-700 dark:text-slate-200 font-semibold leading-snug">
+                                <span class="text-slate-400 font-normal">Ирэх:</span> ${attendingText}
+                            </div>
+                            <div class="text-[11px] text-amber-600 dark:text-amber-400 font-bold mt-1 flex items-center gap-1">
+                                <i class="fa-solid fa-mug-hot text-[10px]"></i>
+                                <span>Өнжих: ${restingText}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const visibleRounds = activeRoundFilter === 'ALL'
+                ? allRoundsOnly
+                : allRoundsOnly.filter(r => r === activeRoundFilter);
+
+            if (visibleRounds.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Тоглолт олдсонгүй.</div>`;
                 return;
             }
 
-            matchesContainer.innerHTML = filtered.map(m => {
-                const home = getTeamById(m.homeTeamId);
-                const away = getTeamById(m.awayTeamId);
-                const isFinished = m.status === 'finished';
-                const totalGoals = (m.scorers || []).reduce((acc, s) => acc + Number(s.goals || 1), 0);
+            container.innerHTML = visibleRounds.map(roundName => {
+                const roundMatches = appState.matches.filter(m => m.round === roundName);
+                const { attendingTeams, restingTeams } = getRoundAttendanceInfo(roundMatches);
+
+                const attendingBadges = attendingTeams.map(t =>
+                    `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700">${normalizeTeamColorEmoji(t)} ${t.name}</span>`
+                ).join(' ');
+
+                const restingBadges = restingTeams.length > 0
+                    ? restingTeams.map(t =>
+                        `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold border border-amber-500/30">${normalizeTeamColorEmoji(t)} ${t.name}</span>`
+                    ).join(' ')
+                    : `<span class="text-xs text-slate-400">-</span>`;
+
+                const cardsHtml = roundMatches.map(m => {
+                    const home = getTeamById(m.homeTeamId);
+                    const away = getTeamById(m.awayTeamId);
+                    const isFinished = m.status === 'finished';
+                    const totalGoals = Number(m.homeScore || 0) + Number(m.awayScore || 0);
+
+                    return `
+                        <div onclick="openMatchDetail('${m.id}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-400 pb-2.5 mb-3 border-b border-slate-100 dark:border-slate-800">
+                                <span class="text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">${m.round}</span>
+                                <span>${m.venue || 'Футзал заал'} • ${m.time || ''}</span>
+                            </div>
+
+                            <div class="grid grid-cols-7 items-center gap-1.5">
+                                <div class="col-span-3 flex items-center justify-end gap-2 text-right">
+                                    <div>
+                                        <div class="font-black text-sm text-slate-900 dark:text-white">${home.name}</div>
+                                        <div class="text-xs leading-none mt-1">${home.colorLabel}</div>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-xl flex items-center justify-center text-[11px] font-black shrink-0 border ${home.badgeBg}">
+                                        ${home.id.replace('Team ', 'T')}
+                                    </span>
+                                </div>
+
+                                <div class="col-span-1 flex flex-col items-center justify-center">
+                                    ${isFinished ? `
+                                        <div class="px-2 py-1 rounded-xl bg-slate-900 dark:bg-slate-950 text-emerald-400 border border-emerald-500/30 font-black text-sm tracking-wider whitespace-nowrap">
+                                            ${m.homeScore} : ${m.awayScore}
+                                        </div>
+                                        <span class="text-[10px] font-bold text-slate-400 mt-1">Дууссан</span>
+                                    ` : `
+                                        <div class="px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 font-extrabold text-xs">
+                                            VS
+                                        </div>
+                                        <span class="text-[10px] font-bold text-emerald-500 mt-1">${m.time || 'Удахгүй'}</span>
+                                    `}
+                                </div>
+
+                                <div class="col-span-3 flex items-center justify-start gap-2 text-left">
+                                    <span class="w-7 h-7 rounded-xl flex items-center justify-center text-[11px] font-black shrink-0 border ${away.badgeBg}">
+                                        ${away.id.replace('Team ', 'T')}
+                                    </span>
+                                    <div>
+                                        <div class="font-black text-sm text-slate-900 dark:text-white">${away.name}</div>
+                                        <div class="text-xs leading-none mt-1">${away.colorLabel}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${isFinished ? `
+                                <div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                                    <span><i class="fa-solid fa-futbol text-emerald-500 mr-1"></i>${totalGoals} гоол</span>
+                                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">Дэлгэрэнгүй <i class="fa-solid fa-chevron-right text-[9px] ml-0.5"></i></span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
 
                 return `
-                    <div onclick="openMatchDetail('${m.id}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
-                        <div class="flex items-center justify-between text-[11px] font-bold text-slate-400 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-                            <span class="text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">${m.round}</span>
-                            <span><i class="fa-solid fa-location-dot mr-1"></i>${m.venue || 'Футзал заал'} • ${m.time || ''}</span>
-                        </div>
-
-                        <div class="grid grid-cols-7 items-center gap-2">
-                            <div class="col-span-3 flex items-center justify-end gap-2.5 text-right">
-                                <div>
-                                    <div class="font-black text-sm sm:text-base text-slate-900 dark:text-white">${home.name}</div>
-                                    <div class="text-[11px] text-slate-400">${home.colorLabel}</div>
-                                </div>
-                                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black shrink-0 border ${home.badgeBg}">
-                                    ${home.id.replace('Team ', 'T')}
-                                </span>
+                    <div class="space-y-3">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 bg-white/80 dark:bg-slate-900/80 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm font-black text-slate-900 dark:text-white mr-1">${roundName}</span>
+                                <span class="text-xs text-slate-400">Тоглох 3 баг:</span>
+                                ${attendingBadges}
                             </div>
-
-                            <div class="col-span-1 flex flex-col items-center justify-center">
-                                ${isFinished ? `
-                                    <div class="px-2.5 py-1 rounded-xl bg-slate-900 dark:bg-slate-950 text-emerald-400 border border-emerald-500/30 font-black text-base tracking-wider whitespace-nowrap">
-                                        ${m.homeScore} : ${m.awayScore}
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-400 mt-1">Дууссан</span>
-                                ` : `
-                                    <div class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 font-extrabold text-xs">
-                                        VS
-                                    </div>
-                                    <span class="text-[10px] font-bold text-emerald-500 mt-1">${m.time || 'Удахгүй'}</span>
-                                `}
-                            </div>
-
-                            <div class="col-span-3 flex items-center justify-start gap-2.5 text-left">
-                                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black shrink-0 border ${away.badgeBg}">
-                                    ${away.id.replace('Team ', 'T')}
-                                </span>
-                                <div>
-                                    <div class="font-black text-sm sm:text-base text-slate-900 dark:text-white">${away.name}</div>
-                                    <div class="text-[11px] text-slate-400">${away.colorLabel}</div>
-                                </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-mug-hot mr-1"></i>Өнжих баг:</span>
+                                ${restingBadges}
                             </div>
                         </div>
-
-                        ${isFinished ? `
-                            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                                <span><i class="fa-solid fa-futbol text-emerald-500 mr-1"></i>Нийт ${totalGoals} гоол бүртгэгдсэн</span>
-                                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Дэлгэрэнгүй <i class="fa-solid fa-chevron-right text-[9px] ml-0.5"></i></span>
-                            </div>
-                        ` : ''}
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${cardsHtml}
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -1233,7 +1254,7 @@
             const stats = {};
             appState.teams.forEach(t => {
                 stats[t.id] = {
-                    team: t,
+                    team: { ...t, colorLabel: normalizeTeamColorEmoji(t) },
                     p: 0, w: 0, d: 0, l: 0,
                     gf: 0, ga: 0, gd: 0, pts: 0,
                     fairPlay: 0,
@@ -1281,27 +1302,28 @@
                 if (b.gd !== a.gd) return b.gd - a.gd;
                 if (b.gf !== a.gf) return b.gf - a.gf;
 
-                // Head-to-head check
-                const h2h = finished.filter(m =>
-                    (m.homeTeamId === a.team.id && m.awayTeamId === b.team.id) ||
-                    (m.homeTeamId === b.team.id && m.awayTeamId === a.team.id)
-                );
-                if (h2h.length > 0) {
-                    let aH2H = 0, bH2H = 0;
-                    h2h.forEach(m => {
-                        const hs = Number(m.homeScore || 0);
-                        const as = Number(m.awayScore || 0);
-                        if (m.homeTeamId === a.team.id) {
-                            if (hs > as) aH2H += 3;
-                            else if (as > hs) bH2H += 3;
-                        } else {
-                            if (as > hs) aH2H += 3;
-                            else if (hs > as) bH2H += 3;
-                        }
-                    });
-                    if (bH2H !== aH2H) return bH2H - aH2H;
-                }
+                // Head-to-head tie-breaker
+                let h2hPtsA = 0, h2hPtsB = 0, h2hGdA = 0, h2hGdB = 0;
+                finished.forEach(m => {
+                    const hs = Number(m.homeScore || 0);
+                    const as = Number(m.awayScore || 0);
+                    if (m.homeTeamId === a.team.id && m.awayTeamId === b.team.id) {
+                        h2hGdA += (hs - as);
+                        h2hGdB += (as - hs);
+                        if (hs > as) h2hPtsA += 3;
+                        else if (as > hs) h2hPtsB += 3;
+                        else { h2hPtsA += 1; h2hPtsB += 1; }
+                    } else if (m.homeTeamId === b.team.id && m.awayTeamId === a.team.id) {
+                        h2hGdB += (hs - as);
+                        h2hGdA += (as - hs);
+                        if (hs > as) h2hPtsB += 3;
+                        else if (as > hs) h2hPtsA += 3;
+                        else { h2hPtsA += 1; h2hPtsB += 1; }
+                    }
+                });
 
+                if (h2hPtsB !== h2hPtsA) return h2hPtsB - h2hPtsA;
+                if (h2hGdB !== h2hGdA) return h2hGdB - h2hGdA;
                 return a.fairPlay - b.fairPlay;
             });
         }
@@ -1309,79 +1331,93 @@
         function renderStandings() {
             const tbody = document.getElementById('standingsTableBody');
             if (!tbody) return;
+
             const rows = calculateStandings();
-
-            tbody.innerHTML = rows.map((s, idx) => {
+            tbody.innerHTML = rows.map((row, idx) => {
                 const rank = idx + 1;
-                const rankBadge = rank === 1
-                    ? 'bg-amber-400 text-slate-950 font-black'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold';
-
-                const formHtml = s.form.length === 0
-                    ? '<span class="text-slate-400 text-xs">-</span>'
-                    : s.form.map(f => {
+                const isFirst = rank === 1;
+                const formBadges = row.form.length > 0
+                    ? row.form.map(f => {
                         const cls = f === 'Х'
-                            ? 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30'
+                            ? 'bg-emerald-500 text-white'
                             : f === 'Тэ'
-                            ? 'bg-amber-500/20 text-amber-500 border-amber-500/30'
-                            : 'bg-red-500/20 text-red-500 border-red-500/30';
-                        return `<span class="inline-flex items-center justify-center w-5 h-5 rounded text-[10px] font-bold border ${cls}">${f}</span>`;
-                    }).join(' ');
+                                ? 'bg-amber-500 text-white'
+                                : 'bg-red-500 text-white';
+                        return `<span class="inline-flex items-center justify-center w-5 h-5 rounded-md text-[10px] font-black ${cls}">${f}</span>`;
+                    }).join(' ')
+                    : `<span class="text-slate-400 text-xs">-</span>`;
 
                 return `
-                    <tr onclick="openTeamDetail('${s.team.id}')" class="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                        <td class="px-4 py-3.5 text-center">
-                            <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs ${rankBadge}">${rank}</span>
+                    <tr onclick="openTeamDetail('${row.team.id}')" class="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors ${isFirst ? 'bg-emerald-500/5' : ''}">
+                        <td class="px-4 py-3.5 text-center font-mono font-black">
+                            ${isFirst
+                                ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500 text-slate-950 text-xs font-black shadow-sm">1</span>`
+                                : `<span class="text-slate-500">${rank}</span>`
+                            }
                         </td>
                         <td class="px-4 py-3.5">
                             <div class="flex items-center gap-2.5">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-bold border ${s.team.badgeBg}">${s.team.colorLabel}</span>
-                                <span class="font-bold text-slate-900 dark:text-white">${s.team.name}</span>
+                                <span class="text-base leading-none">${row.team.colorLabel}</span>
+                                <div>
+                                    <div class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                                        <span>${row.team.name}</span>
+                                        ${isFirst ? '<i class="fa-solid fa-trophy text-amber-500 text-xs" title="Тэргүүлэгч"></i>' : ''}
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 hidden sm:block">${row.team.captain}</div>
+                                </div>
                             </div>
                         </td>
-                        <td class="px-3 py-3.5 text-center font-mono">${s.p}</td>
-                        <td class="px-3 py-3.5 text-center font-mono text-emerald-500 font-bold">${s.w}</td>
-                        <td class="px-3 py-3.5 text-center font-mono text-amber-500 font-bold">${s.d}</td>
-                        <td class="px-3 py-3.5 text-center font-mono text-red-500 font-bold">${s.l}</td>
-                        <td class="px-3 py-3.5 text-center font-mono">${s.gf}</td>
-                        <td class="px-3 py-3.5 text-center font-mono">${s.ga}</td>
-                        <td class="px-3 py-3.5 text-center font-mono font-bold ${s.gd > 0 ? 'text-emerald-500' : s.gd < 0 ? 'text-red-500' : ''}">${s.gd > 0 ? '+' + s.gd : s.gd}</td>
-                        <td class="px-4 py-3.5 text-center font-mono font-black text-base text-emerald-600 dark:text-emerald-400 bg-emerald-500/5">${s.pts}</td>
-                        <td class="px-4 py-3.5 text-center whitespace-nowrap">${formHtml}</td>
+                        <td class="px-3 py-3.5 text-center font-mono font-semibold">${row.p}</td>
+                        <td class="px-3 py-3.5 text-center font-mono text-emerald-600 dark:text-emerald-400 font-bold">${row.w}</td>
+                        <td class="px-3 py-3.5 text-center font-mono text-amber-500 font-bold">${row.d}</td>
+                        <td class="px-3 py-3.5 text-center font-mono text-red-500 font-bold">${row.l}</td>
+                        <td class="px-3 py-3.5 text-center font-mono">${row.gf}</td>
+                        <td class="px-3 py-3.5 text-center font-mono">${row.ga}</td>
+                        <td class="px-3 py-3.5 text-center font-mono font-bold ${row.gd > 0 ? 'text-emerald-500' : row.gd < 0 ? 'text-red-400' : ''}">${row.gd > 0 ? '+' + row.gd : row.gd}</td>
+                        <td class="px-4 py-3.5 text-center font-mono font-black text-base text-emerald-600 dark:text-emerald-400">${row.pts}</td>
+                        <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">${formBadges}</div>
+                        </td>
                     </tr>
                 `;
             }).join('');
         }
 
-        // 5C. RENDER TOP SCORERS (Excludes Own Goals!)
+        // 5C. RENDER TOP SCORERS (Excludes Own Goals)
         function renderScorers() {
             const tbody = document.getElementById('scorersTableBody');
             if (!tbody) return;
-            const search = (document.getElementById('scorerSearch')?.value || '').toLowerCase().trim();
 
+            const query = (document.getElementById('scorerSearch')?.value || '').toLowerCase().trim();
             const goalMap = {};
+
             appState.matches.forEach(m => {
                 if (m.status !== 'finished') return;
                 (m.scorers || []).forEach(s => {
-                    if (s.isOwnGoal) return; // Өөртөө гоол хийвэл мэргэн буучид тооцохгүй
+                    if (s.isOwnGoal) return;
                     const pid = Number(s.playerId);
-                    if (!pid) return;
                     goalMap[pid] = (goalMap[pid] || 0) + Number(s.goals || 1);
                 });
             });
 
-            const list = Object.entries(goalMap)
-                .map(([pid, goals]) => {
-                    const player = getPlayerById(pid);
-                    if (!player) return null;
-                    const team = getTeamById(player.teamId);
-                    return { player, team, goals };
-                })
-                .filter(item => item && (!search || item.player.name.toLowerCase().includes(search) || item.team.name.toLowerCase().includes(search)))
-                .sort((a, b) => b.goals - a.goals);
+            let list = Object.entries(goalMap).map(([pid, goals]) => {
+                const player = getPlayerById(pid);
+                if (!player) return null;
+                const team = getTeamById(player.teamId);
+                return { player, team, goals };
+            }).filter(Boolean);
+
+            if (query) {
+                list = list.filter(item =>
+                    item.player.name.toLowerCase().includes(query) ||
+                    item.team.name.toLowerCase().includes(query)
+                );
+            }
+
+            list.sort((a, b) => b.goals - a.goals || a.player.name.localeCompare(b.player.name));
 
             if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-slate-400 text-xs">Мэргэн буучийн мэдээлэл одоогоор алга байна.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-slate-400 text-xs">Одоогоор гоол бүртгэгдээгүй байна.</td></tr>`;
                 return;
             }
 
@@ -1389,16 +1425,23 @@
                 const rank = idx + 1;
                 const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
                 return `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                        <td class="px-4 py-3.5 text-center font-bold">${medal}</td>
-                        <td class="px-6 py-3.5 font-bold text-slate-900 dark:text-white">${item.player.name}</td>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                        <td class="px-4 py-3.5 text-center font-mono font-black text-sm">${medal}</td>
                         <td class="px-6 py-3.5">
-                            <span class="px-2 py-0.5 rounded text-xs font-bold border ${item.team.badgeBg}">${item.team.name} (${item.team.colorLabel})</span>
+                            <div class="font-bold text-slate-900 dark:text-white">${item.player.name}</div>
+                            <div class="text-[11px] text-slate-400">${item.player.title && item.player.title !== '-' ? item.player.title : ''}</div>
                         </td>
-                        <td class="px-4 py-3.5 text-center font-mono text-xs text-slate-500">${item.player.number !== '-' ? '#' + item.player.number : '-'}</td>
+                        <td class="px-6 py-3.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                                ${item.team.colorLabel} ${item.team.name}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center font-mono font-bold text-slate-500">
+                            ${item.player.number && item.player.number !== '-' ? '#' + item.player.number : '-'}
+                        </td>
                         <td class="px-6 py-3.5 text-center">
-                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-black">
-                                <i class="fa-solid fa-futbol text-xs"></i> ${item.goals}
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-mono font-black text-sm">
+                                ⚽ ${item.goals}
                             </span>
                         </td>
                     </tr>
@@ -1406,44 +1449,50 @@
             }).join('');
         }
 
-        // 5D. RENDER TEAMS & PLAYERS DIRECTORY
+        // 5D. RENDER TEAMS CARDS
         function renderTeams() {
             const container = document.getElementById('teamsContainer');
+            const subtitle = document.getElementById('totalPlayersSubtitle');
+            if (subtitle) {
+                subtitle.textContent = `Нийт ${appState.players.length} тоглогчийн албан тушаал, тоглох байрлал`;
+            }
             if (!container) return;
 
             container.innerHTML = appState.teams.map(t => {
+                const emoji = normalizeTeamColorEmoji(t);
                 const squad = appState.players.filter(p => p.teamId === t.id);
+                const teamMatches = appState.matches.filter(m => m.homeTeamId === t.id || m.awayTeamId === t.id);
+                const playedCount = teamMatches.filter(m => m.status === 'finished').length;
+
                 return `
-                    <div onclick="openTeamDetail('${t.id}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
-                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
-                            <div>
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${t.badgeBg}">${t.colorLabel}</span>
-                                <h3 class="text-xl font-black text-slate-900 dark:text-white mt-2">${t.name}</h3>
+                    <div onclick="openTeamDetail('${t.id}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl border ${t.badgeBg} shadow-sm">
+                                    ${emoji}
+                                </span>
+                                <div>
+                                    <h3 class="text-lg font-black text-slate-900 dark:text-white">${t.name}</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Ахлагч: <span class="font-semibold text-slate-700 dark:text-slate-200">${t.captain}</span></p>
+                                </div>
                             </div>
                             <div class="text-right">
-                                <span class="text-[11px] uppercase font-bold text-slate-400 block">Багийн ахлагч</span>
-                                <span class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">${t.captain}</span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                    ${squad.length} тоглогч
+                                </span>
+                                <div class="text-[11px] text-slate-400 mt-1">Тоглосон: ${playedCount}/${teamMatches.length}</div>
                             </div>
                         </div>
 
-                        <div class="space-y-2">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Бүрэлдэхүүн (${squad.length} тоглогч)</div>
-                            ${squad.map((p, i) => `
-                                <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/60 text-xs">
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-bold flex items-center justify-center">${i + 1}</span>
-                                        <div>
-                                            <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                                                ${p.name}
-                                                ${p.isCaptain ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-500 font-bold">Ахлагч</span>' : ''}
-                                            </div>
-                                            <div class="text-[11px] text-slate-400">${p.title && p.title !== '-' ? p.title : ''}</div>
-                                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${squad.map(p => `
+                                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs">
+                                    <div class="truncate pr-2">
+                                        <span class="font-bold text-slate-900 dark:text-white">${p.name}</span>
+                                        ${p.isCaptain ? '<i class="fa-solid fa-crown text-amber-400 text-[10px] ml-1" title="Ахлагч"></i>' : ''}
+                                        <span class="block text-[10px] text-slate-400 truncate">${p.title && p.title !== '-' ? p.title : ''}</span>
                                     </div>
-                                    <div class="flex items-center gap-1.5">
-                                        ${p.number && p.number !== '-' ? `<span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono text-[11px] font-bold">#${p.number}</span>` : ''}
-                                        ${p.position && p.position !== '-' ? `<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">${p.position}</span>` : ''}
-                                    </div>
+                                    <span class="font-mono text-[11px] font-bold text-slate-400 shrink-0">${p.number && p.number !== '-' ? '#' + p.number : ''}</span>
                                 </div>
                             `).join('')}
                         </div>
@@ -1451,121 +1500,27 @@
                 `;
             }).join('');
         }
-
-        function filterPlayers() {
-            const tbody = document.getElementById('playersDirectoryBody');
-            if (!tbody) return;
-            const q = (document.getElementById('playerSearch')?.value || '').toLowerCase().trim();
-            const teamF = document.getElementById('teamFilter')?.value || 'ALL';
-            const posF = document.getElementById('posFilter')?.value || 'ALL';
-
-            const filtered = appState.players.filter(p => {
-                const matchQ = !q || p.name.toLowerCase().includes(q) || (p.title && p.title.toLowerCase().includes(q));
-                const matchT = teamF === 'ALL' || p.teamId === teamF;
-                const matchP = posF === 'ALL' || p.position === posF;
-                return matchQ && matchT && matchP;
-            });
-
-            tbody.innerHTML = filtered.map((p, idx) => {
-                const team = getTeamById(p.teamId);
-                return `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td class="px-4 py-3 font-mono text-xs text-slate-400">${idx + 1}</td>
-                        <td class="px-6 py-3 font-bold text-slate-900 dark:text-white">
-                            ${p.name} ${p.isCaptain ? '<i class="fa-solid fa-crown text-amber-400 text-xs ml-1"></i>' : ''}
-                        </td>
-                        <td class="px-6 py-3">
-                            <span class="px-2 py-0.5 rounded text-xs font-bold border ${team.badgeBg}">${team.name} (${team.colorLabel})</span>
-                        </td>
-                        <td class="px-6 py-3 text-slate-500 dark:text-slate-400">${p.title && p.title !== '-' ? p.title : '-'}</td>
-                        <td class="px-4 py-3 text-center font-mono font-bold">${p.number && p.number !== '-' ? '#' + p.number : '-'}</td>
-                        <td class="px-6 py-3 text-center text-xs font-semibold">${p.position && p.position !== '-' ? p.position : '<span class="text-slate-400">Тодорхойгүй</span>'}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // 6. DETAIL MODALS
-        function openMatchDetail(matchId) {
-            const m = appState.matches.find(item => item.id === matchId);
-            if (!m) return;
-            const home = getTeamById(m.homeTeamId);
-            const away = getTeamById(m.awayTeamId);
-            const content = document.getElementById('matchDetailContent');
-
-            // Own goals by home player count for away team, and vice-versa
-            const homeDisplayGoals = [];
-            const awayDisplayGoals = [];
-
-            (m.scorers || []).forEach(s => {
-                const p = getPlayerById(s.playerId);
-                const name = p ? p.name : 'Тоглогч';
-                const countText = Number(s.goals) > 1 ? ` ×${s.goals}` : '';
-                if (s.isOwnGoal) {
-                    if (s.teamId === m.homeTeamId) {
-                        awayDisplayGoals.push(`${name} (Авто гоол)${countText}`);
-                    } else {
-                        homeDisplayGoals.push(`${name} (Авто гоол)${countText}`);
-                    }
-                } else {
-                    if (s.teamId === m.homeTeamId) {
-                        homeDisplayGoals.push(`${name}${countText}`);
-                    } else {
-                        awayDisplayGoals.push(`${name}${countText}`);
-                    }
-                }
-            });
-
-            content.innerHTML = `
-                <div class="text-center space-y-2">
-                    <span class="text-xs font-bold uppercase text-emerald-500">${m.round} • ${m.venue || 'Футзал заал'}</span>
-                    <div class="flex items-center justify-around py-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <div class="text-center w-1/3">
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${home.badgeBg}">${home.colorLabel}</span>
-                            <div class="font-black text-base mt-2">${home.name}</div>
-                        </div>
-                        <div class="text-3xl font-black text-emerald-500">
-                            ${m.status === 'finished' ? `${m.homeScore} : ${m.awayScore}` : 'VS'}
-                        </div>
-                        <div class="text-center w-1/3">
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${away.badgeBg}">${away.colorLabel}</span>
-                            <div class="font-black text-base mt-2">${away.name}</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase text-slate-400 text-center">Гоол оруулсан тоглогчид</h4>
-                    <div class="grid grid-cols-2 gap-4 text-xs">
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                            ${homeDisplayGoals.length ? homeDisplayGoals.map(g => `<div>⚽ <span class="font-semibold">${g}</span></div>`).join('') : '<span class="text-slate-400">Гоол байхгүй</span>'}
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                            ${awayDisplayGoals.length ? awayDisplayGoals.map(g => `<div>⚽ <span class="font-semibold">${g}</span></div>`).join('') : '<span class="text-slate-400">Гоол байхгүй</span>'}
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('matchDetailModal').classList.remove('hidden');
-        }
-
+// ... existing code ... -->
         function openTeamDetail(teamId) {
             const team = getTeamById(teamId);
             const squad = appState.players.filter(p => p.teamId === teamId);
             const teamMatches = appState.matches.filter(m => m.homeTeamId === teamId || m.awayTeamId === teamId);
+            const allRounds = Array.from(new Set(appState.matches.map(m => m.round)));
+            const playingRounds = new Set(teamMatches.map(m => m.round));
+            const restingRounds = allRounds.filter(r => !playingRounds.has(r));
             const content = document.getElementById('teamDetailContent');
 
             content.innerHTML = `
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
                     <div>
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${team.badgeBg}">${team.colorLabel}</span>
-                        <h3 class="text-2xl font-black mt-2">${team.name}</h3>
-                        <p class="text-xs text-slate-400">Ахлагч: ${team.captain}</p>
+                        <h3 class="text-2xl font-black flex items-center gap-2"><span>${team.colorLabel}</span><span>${team.name}</span></h3>
+                        <p class="text-xs text-slate-400 mt-1">Ахлагч: ${team.captain}</p>
+                        ${restingRounds.length > 0 ? `<p class="text-xs text-amber-500 font-bold mt-1"><i class="fa-solid fa-mug-hot mr-1"></i>Өнжих тойрог: ${restingRounds.join(', ')}</p>` : ''}
                     </div>
                 </div>
 
                 <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase text-slate-400">Тоглолтын хуваарь ба үр дүн</h4>
+                    <h4 class="text-xs font-bold uppercase text-slate-400">Тоглолтын хуваарь ба үр дүн (${teamMatches.length} тоглолт)</h4>
                     <div class="space-y-2">
                         ${teamMatches.map(m => {
                             const h = getTeamById(m.homeTeamId);
@@ -1573,7 +1528,7 @@
                             return `
                                 <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs">
                                     <span class="font-bold text-emerald-500">${m.round}</span>
-                                    <span class="font-bold">${h.name} vs ${a.name}</span>
+                                    <span class="font-bold">${h.colorLabel} ${h.name} vs ${a.colorLabel} ${a.name}</span>
                                     <span class="font-black">${m.status === 'finished' ? `${m.homeScore} : ${m.awayScore}` : m.time}</span>
                                 </div>
                             `;
@@ -1598,384 +1553,11 @@
             `;
             document.getElementById('teamDetailModal').classList.remove('hidden');
         }
-
-        // 7. AUTHENTICATION & ADMIN / SCOREKEEPER PANELS
-        function openAdminModal() {
-            document.getElementById('adminAuthError').classList.add('hidden');
-            document.getElementById('adminPasswordInput').value = '';
-            document.getElementById('adminAuthModal').classList.remove('hidden');
-        }
-
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const pw = document.getElementById('adminPasswordInput').value.trim();
-            if (pw === 'admin' || pw === 'admin123') {
-                closeModal('adminAuthModal');
-                openAdminDashboard();
-            } else {
-                document.getElementById('adminAuthError').classList.remove('hidden');
-            }
-        }
-
-        function openRefModal() {
-            document.getElementById('refAuthError').classList.add('hidden');
-            document.getElementById('refPasswordInput').value = '';
-            document.getElementById('refAuthModal').classList.remove('hidden');
-        }
-
-        function handleRefLogin(e) {
-            e.preventDefault();
-            const pw = document.getElementById('refPasswordInput').value.trim();
-            if (pw === 'ref' || pw === '1234' || pw === 'admin') {
-                closeModal('refAuthModal');
-                openRefDashboard();
-            } else {
-                document.getElementById('refAuthError').classList.remove('hidden');
-            }
-        }
-
-        function openRefDashboard() {
-            populateMatchSelect('refMatchSelect');
-            loadMatchResultForm('ref');
-            document.getElementById('refDashboardModal').classList.remove('hidden');
-        }
-
-        function openAdminDashboard() {
-            populateMatchSelect('adminMatchSelect');
-            loadMatchResultForm('admin');
-            renderAdminScheduleList();
-            renderAdminPlayersList();
-            populateTeamSelects();
-            document.getElementById('adminDashboardModal').classList.remove('hidden');
-        }
-
-        function switchAdminSubTab(tab) {
-            document.querySelectorAll('.admin-view').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.admin-subtab').forEach(btn => {
-                btn.className = "admin-subtab px-3.5 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap";
-            });
-            document.getElementById(`admin-view-${tab}`).classList.remove('hidden');
-            document.getElementById(`admin-tab-${tab}`).className = "admin-subtab px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap";
-        }
-
-        function populateMatchSelect(selectId) {
-            const sel = document.getElementById(selectId);
-            if (!sel) return;
-            sel.innerHTML = appState.matches.map(m => {
-                const h = getTeamById(m.homeTeamId);
-                const a = getTeamById(m.awayTeamId);
-                const statusTxt = m.status === 'finished' ? `(${m.homeScore}:${m.awayScore} Дууссан)` : '(Хүлээгдэж буй)';
-                return `<option value="${m.id}">${m.round}: ${h.name} vs ${a.name} ${statusTxt}</option>`;
-            }).join('');
-        }
-
-        function loadAdminMatchForm() {
-            loadMatchResultForm('admin');
-        }
-
-        function loadMatchResultForm(mode) {
-            const selectId = mode === 'ref' ? 'refMatchSelect' : 'adminMatchSelect';
-            const containerId = mode === 'ref' ? 'refMatchFormContainer' : 'adminMatchFormContainer';
-            const matchId = document.getElementById(selectId)?.value;
-            const container = document.getElementById(containerId);
-            if (!container) return;
-
-            const match = appState.matches.find(m => m.id === matchId);
-            if (!match) {
-                container.innerHTML = `<p class="text-xs text-slate-400">Тоглолт олдсонгүй.</p>`;
-                return;
-            }
-
-            tempFormScorers = JSON.parse(JSON.stringify(match.scorers || []));
-            tempFormCards = JSON.parse(JSON.stringify(match.cards || []));
-            renderMatchResultFormUI(mode, match);
-        }
-
-        function renderMatchResultFormUI(mode, match) {
-            const containerId = mode === 'ref' ? 'refMatchFormContainer' : 'adminMatchFormContainer';
-            const container = document.getElementById(containerId);
-            const home = getTeamById(match.homeTeamId);
-            const away = getTeamById(match.awayTeamId);
-            const matchPlayers = appState.players.filter(p => p.teamId === match.homeTeamId || p.teamId === match.awayTeamId);
-
-            // Auto-calculate score from scorers
-            let calcHome = 0;
-            let calcAway = 0;
-            tempFormScorers.forEach(s => {
-                const g = Number(s.goals || 1);
-                if (s.isOwnGoal) {
-                    if (s.teamId === match.homeTeamId) calcAway += g;
-                    else calcHome += g;
-                } else {
-                    if (s.teamId === match.homeTeamId) calcHome += g;
-                    else calcAway += g;
-                }
-            });
-
-            container.innerHTML = `
-                <div class="flex items-center justify-around bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
-                    <div class="text-center">
-                        <div class="text-xs font-bold text-slate-400">${home.colorLabel}</div>
-                        <div class="font-black text-base">${home.name}</div>
-                    </div>
-                    <div class="text-3xl font-black text-emerald-500 px-4 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                        ${calcHome} : ${calcAway}
-                    </div>
-                    <div class="text-center">
-                        <div class="text-xs font-bold text-slate-400">${away.colorLabel}</div>
-                        <div class="font-black text-base">${away.name}</div>
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <label class="text-xs font-bold uppercase text-slate-500">Гоол оруулсан тамирчид</label>
-                        <button type="button" onclick="addFormScorerRow('${mode}', '${match.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                            + Гоол нэмэх
-                        </button>
-                    </div>
-
-                    <div class="space-y-2">
-                        ${tempFormScorers.length === 0 ? `<p class="text-xs text-slate-400 italic">Одоогоор гоол бүртгээгүй байна (0:0).</p>` : tempFormScorers.map((s, i) => `
-                            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                                <select onchange="updateFormScorer('${mode}', '${match.id}', ${i}, 'playerId', this.value)" class="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
-                                    ${matchPlayers.map(p => {
-                                        const t = getTeamById(p.teamId);
-                                        return `<option value="${p.id}" ${Number(p.id) === Number(s.playerId) ? 'selected' : ''}>${p.name} (${t.name})</option>`;
-                                    }).join('')}
-                                </select>
-                                <input type="number" min="1" max="20" value="${s.goals || 1}" onchange="updateFormScorer('${mode}', '${match.id}', ${i}, 'goals', this.value)" class="w-16 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 text-xs text-center font-bold" title="Гоолын тоо">
-                                <label class="flex items-center gap-1 text-xs font-semibold text-amber-500 cursor-pointer whitespace-nowrap">
-                                    <input type="checkbox" ${s.isOwnGoal ? 'checked' : ''} onchange="updateFormScorer('${mode}', '${match.id}', ${i}, 'isOwnGoal', this.checked)">
-                                    Авто гоол
-                                </label>
-                                <button type="button" onclick="removeFormScorerRow('${mode}', '${match.id}', ${i})" class="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg">
-                                    <i class="fa-solid fa-trash text-xs"></i>
-                                </button>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
-                    <label class="flex items-center gap-2 text-xs font-bold">
-                        <span>Төлөв:</span>
-                        <select id="${mode}MatchStatus" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs">
-                            <option value="finished" selected>Дууссан (Хүснэгтэд тооцно)</option>
-                            <option value="scheduled" ${match.status === 'scheduled' && tempFormScorers.length === 0 ? 'selected' : ''}>Хүлээгдэж буй</option>
-                        </select>
-                    </label>
-
-                    <button type="button" onclick="saveMatchResult('${mode}', '${match.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/20">
-                        <i class="fa-solid fa-check mr-1"></i> Үр дүн хадгалах
-                    </button>
-                </div>
-            `;
-        }
-
-        function addFormScorerRow(mode, matchId) {
-            const match = appState.matches.find(m => m.id === matchId);
-            if (!match) return;
-            const firstPlayer = appState.players.find(p => p.teamId === match.homeTeamId) || appState.players[0];
-            if (!firstPlayer) return;
-            tempFormScorers.push({
-                playerId: firstPlayer.id,
-                teamId: firstPlayer.teamId,
-                goals: 1,
-                isOwnGoal: false
-            });
-            renderMatchResultFormUI(mode, match);
-        }
-
-        function updateFormScorer(mode, matchId, idx, field, value) {
-            const match = appState.matches.find(m => m.id === matchId);
-            if (!match || !tempFormScorers[idx]) return;
-            if (field === 'playerId') {
-                const p = getPlayerById(value);
-                tempFormScorers[idx].playerId = Number(value);
-                if (p) tempFormScorers[idx].teamId = p.teamId;
-            } else if (field === 'goals') {
-                tempFormScorers[idx].goals = Math.max(1, Number(value));
-            } else if (field === 'isOwnGoal') {
-                tempFormScorers[idx].isOwnGoal = Boolean(value);
-            }
-            renderMatchResultFormUI(mode, match);
-        }
-
-        function removeFormScorerRow(mode, matchId, idx) {
-            const match = appState.matches.find(m => m.id === matchId);
-            tempFormScorers.splice(idx, 1);
-            if (match) renderMatchResultFormUI(mode, match);
-        }
-
-        function saveMatchResult(mode, matchId) {
-            const match = appState.matches.find(m => m.id === matchId);
-            if (!match) return;
-
-            let homeScore = 0;
-            let awayScore = 0;
-            tempFormScorers.forEach(s => {
-                const g = Number(s.goals || 1);
-                if (s.isOwnGoal) {
-                    if (s.teamId === match.homeTeamId) awayScore += g;
-                    else homeScore += g;
-                } else {
-                    if (s.teamId === match.homeTeamId) homeScore += g;
-                    else awayScore += g;
-                }
-            });
-
-            const statusEl = document.getElementById(`${mode}MatchStatus`);
-            match.homeScore = homeScore;
-            match.awayScore = awayScore;
-            match.scorers = JSON.parse(JSON.stringify(tempFormScorers));
-            match.status = statusEl ? statusEl.value : 'finished';
-
-            saveStateToFirestore();
-            populateMatchSelect(mode === 'ref' ? 'refMatchSelect' : 'adminMatchSelect');
-            if (mode === 'ref') closeModal('refDashboardModal');
-            else closeModal('adminDashboardModal');
-        }
-
-        // 8. ADMIN SCHEDULE & ROSTER MANAGEMENT
-        function populateTeamSelects() {
-            const options = appState.teams.map(t => `<option value="${t.id}">${t.name} (${t.colorLabel})</option>`).join('');
-            ['newMatchHome', 'newMatchAway', 'newPlayerTeam'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = options;
-            });
-        }
-
-        function renderAdminScheduleList() {
-            const list = document.getElementById('adminScheduleList');
-            if (!list) return;
-            list.innerHTML = appState.matches.map(m => {
-                const h = getTeamById(m.homeTeamId);
-                const a = getTeamById(m.awayTeamId);
-                return `
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-                        <div>
-                            <span class="font-bold text-emerald-500">${m.round}</span> •
-                            <span class="font-bold">${h.name} vs ${a.name}</span>
-                            <span class="text-slate-400">(${m.time})</span>
-                        </div>
-                        <button onclick="deleteMatch('${m.id}')" class="text-red-500 hover:bg-red-500/10 px-2 py-1 rounded-lg font-bold">Устгах</button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function handleAddMatch(e) {
-            e.preventDefault();
-            const round = document.getElementById('newMatchRound').value.trim();
-            const homeTeamId = document.getElementById('newMatchHome').value;
-            const awayTeamId = document.getElementById('newMatchAway').value;
-            const time = document.getElementById('newMatchTime').value.trim();
-            const venue = document.getElementById('newMatchVenue').value.trim();
-            if (homeTeamId === awayTeamId) return;
-
-            appState.matches.push({
-                id: 'M' + Date.now(),
-                round,
-                homeTeamId,
-                awayTeamId,
-                homeScore: 0,
-                awayScore: 0,
-                status: 'scheduled',
-                time,
-                venue,
-                scorers: [],
-                cards: []
-            });
-            saveStateToFirestore();
-            renderAdminScheduleList();
-            populateMatchSelect('adminMatchSelect');
-        }
-
-        function deleteMatch(id) {
-            appState.matches = appState.matches.filter(m => m.id !== id);
-            saveStateToFirestore();
-            renderAdminScheduleList();
-            populateMatchSelect('adminMatchSelect');
-        }
-
-        function autoGenerateSchedule() {
-            const teams = appState.teams;
-            if (teams.length < 2) return;
-            const generated = [];
-            let count = 1;
-            for (let i = 0; i < teams.length; i++) {
-                for (let j = i + 1; j < teams.length; j++) {
-                    generated.push({
-                        id: 'M' + count,
-                        round: `${Math.ceil(count / 2)}-р тойрог`,
-                        homeTeamId: teams[i].id,
-                        awayTeamId: teams[j].id,
-                        homeScore: 0,
-                        awayScore: 0,
-                        status: 'scheduled',
-                        time: `${18 + Math.floor(count / 2)}:${count % 2 === 1 ? '00' : '30'}`,
-                        venue: 'Футзал заал',
-                        scorers: [],
-                        cards: []
-                    });
-                    count++;
-                }
-            }
-            appState.matches = generated;
-            saveStateToFirestore();
-            renderAdminScheduleList();
-            populateMatchSelect('adminMatchSelect');
-        }
-
-        function renderAdminPlayersList() {
-            const list = document.getElementById('adminPlayersList');
-            if (!list) return;
-            list.innerHTML = appState.players.map(p => {
-                const t = getTeamById(p.teamId);
-                return `
-                    <div class="flex items-center justify-between p-2.5 text-xs">
-                        <div>
-                            <span class="font-bold">${p.name}</span>
-                            <span class="text-slate-400 ml-1">(${t.name})</span>
-                        </div>
-                        <button onclick="deletePlayer(${p.id})" class="text-red-500 hover:bg-red-500/10 px-2 py-1 rounded">Устгах</button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function handleAddPlayer(e) {
-            e.preventDefault();
-            const name = document.getElementById('newPlayerName').value.trim();
-            const teamId = document.getElementById('newPlayerTeam').value;
-            const title = document.getElementById('newPlayerTitle').value.trim() || '-';
-            const number = document.getElementById('newPlayerNumber').value.trim() || '-';
-            const position = document.getElementById('newPlayerPosition').value || '-';
-
-            appState.players.push({
-                id: Date.now(),
-                name,
-                teamId,
-                title,
-                number,
-                position,
-                isCaptain: false
-            });
-            document.getElementById('newPlayerName').value = '';
-            saveStateToFirestore();
-            renderAdminPlayersList();
-        }
-
-        function deletePlayer(id) {
-            appState.players = appState.players.filter(p => Number(p.id) !== Number(id));
-            saveStateToFirestore();
-            renderAdminPlayersList();
-        }
-
+// ... existing code ... -->
         function confirmResetData() {
-            showConfirm("Жишээ үр дүн & Анхны FC SUU дата сэргээх", "Бүх баг, 31 тоглогч болон жишээ тоглолтын үр дүнг сэргээх үү?", () => {
+            showConfirm("Жишээ үр дүн & Анхны FC SUU дата сэргээх", "Бүх баг, 31 тоглогч болон 8 тойргийн жишээ хуваарийг сэргээх үү?", () => {
                 appState = {
+                    schemaVersion: 4,
                     teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
                     players: JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
                     matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
@@ -1985,34 +1567,4 @@
                 openAdminDashboard();
             });
         }
-
-        function confirmClearData() {
-            showConfirm("Тэмцээн эхлүүлэх (Бүх оноог 0:0 болгох)", "Бүх тоглолтын оноо, гоолыг цэвэрлэж тэмцээнийг эхнээс нь 0:0 болгох уу?", () => {
-                appState.matches = appState.matches.map(m => ({
-                    ...m,
-                    homeScore: 0,
-                    awayScore: 0,
-                    status: 'scheduled',
-                    scorers: [],
-                    cards: []
-                }));
-                saveStateToFirestore();
-                openAdminDashboard();
-            });
-        }
-
-        function showConfirm(title, message, onConfirm) {
-            const modal = document.getElementById('customConfirmModal');
-            document.getElementById('confirmTitle').textContent = title;
-            document.getElementById('confirmMessage').textContent = message;
-            modal.classList.remove('hidden');
-
-            document.getElementById('confirmCancelBtn').onclick = () => modal.classList.add('hidden');
-            document.getElementById('confirmOkBtn').onclick = () => {
-                modal.classList.add('hidden');
-                onConfirm();
-            };
-        }
-    </script>
-</body>
-</html>
+// ... existing code ... -->
