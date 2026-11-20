@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC SUU FUTZAL LEAGUE 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between custom-scrollbar selection:bg-blue-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-800 bg-slate-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-black text-xl tracking-wider">
+                        SUU
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                            FC SUU FUTZAL LEAGUE
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">2024</span>
+                        </h1>
+                        <p class="text-xs text-slate-400">Компанийн дотоод футзалын тэмцээн</p>
+                    </div>
+                </div>
+
+                <!-- Stats summary badges -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <div class="flex items-center gap-3 bg-slate-800/60 px-4 py-2 rounded-xl border border-slate-700/50">
+                        <i class="fa-solid fa-users text-blue-400"></i>
+                        <div>
+                            <div class="text-xs text-slate-400">Нийт тамирчид</div>
+                            <div class="text-sm font-bold text-white" id="totalPlayersCount">30 Тоглогч</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-800/60 px-4 py-2 rounded-xl border border-slate-700/50">
+                        <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                        <div>
+                            <div class="text-xs text-slate-400">Оролцож буй баг</div>
+                            <div class="text-sm font-bold text-white">4 Баг</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-800/60 px-4 py-2 rounded-xl border border-slate-700/50">
+                        <i class="fa-solid fa-trophy text-amber-400"></i>
+                        <div>
+                            <div class="text-xs text-slate-400">Нийт санхүүжилт</div>
+                            <div class="text-sm font-bold text-amber-400">1,100,000₮</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex space-x-2 border-t border-slate-800/60 pt-2 overflow-x-auto custom-scrollbar">
+                <button onclick="switchTab('teams')" id="tab-teams" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-lg transition-all flex items-center gap-2 text-blue-400 bg-blue-600/10 border border-blue-500/20 whitespace-nowrap">
+                    <i class="fa-solid fa-shield-halved"></i> Багуудын бүрэлдэхүүн
+                </button>
+                <button onclick="switchTab('players')" id="tab-players" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-users-viewfinder"></i> Тоглогчдын жагсаалт & Хайлт
+                </button>
+                <button onclick="switchTab('matches')" id="tab-matches" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-regular fa-calendar-check"></i> Тоглолтын хуваарь
+                </button>
+                <button onclick="switchTab('standings')" id="tab-standings" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-ranking-star"></i> Байрын хүснэгт
+                </button>
+                <button onclick="switchTab('budget')" id="tab-budget" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-wallet"></i> Шагналын сан & Төсөв
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
+
+        <!-- TAB 1: TEAMS VIEW -->
+        <section id="view-teams" class="tab-view space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Багуудын хуваарилалт</h2>
+                    <p class="text-slate-400 text-sm">Нийт 4 багийн бүрэлдэхүүн болон ахлагчдын мэдээлэл</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="teamsContainer">
+                <!-- Team Cards dynamic render -->
+            </div>
+        </section>
+
+        <!-- TAB 2: PLAYERS TABLE VIEW -->
+        <section id="view-players" class="tab-view space-y-6 hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Тоглогчдын нэгдсэн жагсаалт</h2>
+                    <p class="text-slate-400 text-sm">Албан тушаал, тоглох байрлал, дугаараар хайх боломжтой</p>
+                </div>
+                
+                <!-- Search and Filter Tools -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="relative flex-1 sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="searchInput" oninput="filterPlayers()" placeholder="Нэр эсвэл албан тушаалаар хайх..." class="w-full bg-slate-800/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500 transition-all placeholder:text-slate-500">
+                    </div>
+                    
+                    <select id="teamFilter" onchange="filterPlayers()" class="bg-slate-800/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+                        <option value="ALL">Бүх багууд</option>
+                        <option value="Team 1">Team 1 (Хар)</option>
+                        <option value="Team 2">Team 2 (Цагаан)</option>
+                        <option value="Team 3">Team 3 (Цэнхэр)</option>
+                        <option value="Team 4">Team 4 (Улаан)</option>
+                    </select>
+
+                    <select id="positionFilter" onchange="filterPlayers()" class="bg-slate-800/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+                        <option value="ALL">Бүх байрлал</option>
+                        <option value="Хаалгагч">Хаалгагч</option>
+                        <option value="Хамгаалагч">Хамгаалагч</option>
+                        <option value="Довтлогч">Довтлогч</option>
+                        <option value="Мэдээлэлгүй">Байрлал тодорхойгүй</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left text-sm text-slate-300">
+                        <thead class="bg-slate-900/80 text-xs font-semibold text-slate-400 uppercase border-b border-slate-800">
+                            <tr>
+                                <th class="px-6 py-4">#</th>
+                                <th class="px-6 py-4">Тоглогчийн Нэр</th>
+                                <th class="px-6 py-4">Баг</th>
+                                <th class="px-6 py-4">Албан тушаал</th>
+                                <th class="px-6 py-4">Өмсгөлийн дугаар</th>
+                                <th class="px-6 py-4">Тоглох Байрлал</th>
+                                <th class="px-6 py-4 text-center">Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="playersTableBody" class="divide-y divide-slate-800/60">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noResults" class="hidden p-8 text-center text-slate-500">
+                    <i class="fa-solid fa-user-slash text-3xl mb-2"></i>
+                    <p>Хайлтад тохирох тоглогч олдсонгүй.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: MATCH SCHEDULE & SCORES -->
+        <section id="view-matches" class="tab-view space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold text-white">Тэмцээний хуваарь & Тоглолтууд</h2>
+                <p class="text-slate-400 text-sm">Багуудын хоорондох тоглолтын хуваарь ба үр дүн</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4" id="matchesContainer">
+                <!-- Fixtures -->
+            </div>
+        </section>
+
+        <!-- TAB 4: STANDINGS -->
+        <section id="view-standings" class="tab-view space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold text-white">Байрын хүснэгт</h2>
+                <p class="text-slate-400 text-sm">Тэмцээний явц болон багуудын онооны жагсаалт</p>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-300">
+                        <thead class="bg-slate-900/80 text-xs font-semibold text-slate-400 uppercase border-b border-slate-800">
+                            <tr>
+                                <th class="px-6 py-4">Байр</th>
+                                <th class="px-6 py-4">Баг</th>
+                                <th class="px-4 py-4 text-center">Тоглосон (Т)</th>
+                                <th class="px-4 py-4 text-center">Хожсон (Х)</th>
+                                <th class="px-4 py-4 text-center">Тэнцсэн (Тэ)</th>
+                                <th class="px-4 py-4 text-center">Хожигдсон (Хг)</th>
+                                <th class="px-4 py-4 text-center">Оруулсан (ОГ)</th>
+                                <th class="px-4 py-4 text-center">Алдсан (АГ)</th>
+                                <th class="px-4 py-4 text-center">Зөрүү (З)</th>
+                                <th class="px-6 py-4 text-center font-bold text-blue-400">Оноо (О)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standingsTableBody" class="divide-y divide-slate-800/60">
+                            <!-- Dynamic Standings -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: BUDGET & PRIZE -->
+        <section id="view-budget" class="tab-view space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold text-white">Төсөв ба Шагналын сан</h2>
+                <p class="text-slate-400 text-sm">Тэмцээний зохион байгуулалтын санхүүгийн мэдээлэл</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl border border-slate-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Багийн Бооцоо</span>
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-white">600,000₮</div>
+                    <p class="text-xs text-slate-400 mt-2">4 баг × 150,000₮ бооцооны хураамж</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl border border-slate-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Байгууллагын Төсөв</span>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-emerald-400">500,000₮</div>
+                    <p class="text-xs text-slate-400 mt-2">Байгууллагаас баталсан тэмцээний дэмжлэг</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl border border-blue-500/30 bg-blue-900/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Нийт Шагналын Сан</span>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-amber-400">1,100,000₮</div>
+                    <p class="text-xs text-slate-400 mt-2">Нийт хуримтлагдсан шагнал ба зардлын сан</p>
+                </div>
+            </div>
+
+            <!-- Financial Table Breakdown -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-blue-400"></i> Төсвийн хуваарилалтын дэлгэрэнгүй
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                            <span class="text-sm font-medium text-slate-200">Team 1 (Хар) бооцоо</span>
+                        </div>
+                        <span class="text-sm font-semibold text-white">150,000₮</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-slate-300"></span>
+                            <span class="text-sm font-medium text-slate-200">Team 2 (Цагаан) бооцоо</span>
+                        </div>
+                        <span class="text-sm font-semibold text-white">150,000₮</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-cyan-500"></span>
+                            <span class="text-sm font-medium text-slate-200">Team 3 (Цэнхэр) бооцоо</span>
+                        </div>
+                        <span class="text-sm font-semibold text-white">150,000₮</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="text-sm font-medium text-slate-200">Team 4 (Улаан) бооцоо</span>
+                        </div>
+                        <span class="text-sm font-semibold text-white">150,000₮</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/20">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="text-sm font-medium text-emerald-300">Байгууллагын санхүүжилт</span>
+                        </div>
+                        <span class="text-sm font-bold text-emerald-400">500,000₮</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500 bg-slate-950">
+        <p>© 2024 FC SUU FUTZAL LEAGUE. Бүх эрх хуулиар хамгаалагдсан.</p>
+    </footer>
+
+    <!-- JavaScript Data & Interactivity -->
+    <script>
+        // Exact dataset extracted from user excel sheets (FC SUU.xlsx & FC SUU_2.xlsx)
+        const rawPlayersData = [
+            // TEAM 1
+            { id: 1, name: "Идэр, Шийлэг", team: "Team 1", color: "Хар", title: "Борлуулагч", number: "-", position: "-", isCaptain: true },
+            { id: 2, name: "Оюунбилэг Тэмүүлэн", team: "Team 1", color: "Хар", title: "Сип оператор", number: "2", position: "Хаалгагч", isCaptain: false },
+            { id: 3, name: "Гүрсэд Баасандаш", team: "Team 1", color: "Хар", title: "Сошиал медиа хариуцсан менежер", number: "2", position: "Довтлогч", isCaptain: false },
+            { id: 4, name: "Содмөрөн Ариун-Эрдэнэ", team: "Team 1", color: "Хар", title: "Жолооч туслах", number: "16", position: "Хамгаалагч", isCaptain: false },
+            { id: 5, name: "Бямбадорж", team: "Team 1", color: "Хар", title: "Техник", number: "-", position: "-", isCaptain: false },
+            { id: 6, name: "Мэндсайхан Мөнхсайхан", team: "Team 1", color: "Хар", title: "Хөргөлтийн техникч", number: "16", position: "Хамгаалагч", isCaptain: false },
+            { id: 7, name: "Дорж Хүрэлмөнх", team: "Team 1", color: "Хар", title: "Мастер", number: "27", position: "Хамгаалагч", isCaptain: false },
+            { id: 8, name: "Дүүрэнжаргал", team: "Team 1", color: "Хар", title: "Жолооч туслах", number: "-", position: "-", isCaptain: false },
+
+            // TEAM 2
+            { id: 9, name: "Нэмэхбаяр", team: "Team 2", color: "Цагаан", title: "-", number: "-", position: "-", isCaptain: true },
+            { id: 10, name: "Бямбазаяа Амгаланбаатар", team: "Team 2", color: "Цагаан", title: "Лаборант", number: "7", position: "Довтлогч", isCaptain: false },
+            { id: 11, name: "Батнасан Галбадрах", team: "Team 2", color: "Цагаан", title: "Судлагааны менежер", number: "15", position: "Хамгаалагч", isCaptain: false },
+            { id: 12, name: "Баярхүү", team: "Team 2", color: "Цагаан", title: "-", number: "-", position: "-", isCaptain: false },
+            { id: 13, name: "Батхуяг Лхагвацэрэн", team: "Team 2", color: "Цагаан", title: "Уусмал бэлдмэлчин, ариутгагч", number: "5", position: "Довтлогч", isCaptain: false },
+            { id: 14, name: "Ганхуяг Уранболд", team: "Team 2", color: "Цагаан", title: "Инженер", number: "20", position: "Хамгаалагч", isCaptain: false },
+            { id: 15, name: "Мөнхтулга", team: "Team 2", color: "Цагаан", title: "Аппаратчин", number: "-", position: "-", isCaptain: false },
+            { id: 16, name: "Батэрдэнэ", team: "Team 2", color: "Цагаан", title: "Жолооч", number: "-", position: "-", isCaptain: false },
+
+            // TEAM 3
+            { id: 17, name: "Б.Гантулга", team: "Team 3", color: "Цэнхэр", title: "CEO", number: "-", position: "-", isCaptain: true },
+            { id: 18, name: "Гомбодоо Гантулга", team: "Team 3", color: "Цэнхэр", title: "Борлуулагч", number: "8", position: "Довтлогч", isCaptain: false },
+            { id: 19, name: "Пүрэвжал Баярмагнай", team: "Team 3", color: "Цэнхэр", title: "Жолооч", number: "19", position: "Довтлогч", isCaptain: false },
+            { id: 20, name: "Бат-Аюуш Алтанбагана", team: "Team 3", color: "Цэнхэр", title: "Савлах машины оператор", number: "19", position: "Хамгаалагч", isCaptain: false },
+            { id: 21, name: "Мөнхөө Эрдэнэдалай", team: "Team 3", color: "Цэнхэр", title: "Жолооч, туслах", number: "11", position: "Довтлогч", isCaptain: false },
+            { id: 22, name: "Гарамжав", team: "Team 3", color: "Цэнхэр", title: "Борлуулалтын менежер", number: "-", position: "-", isCaptain: false },
+            { id: 23, name: "Баасанцогт", team: "Team 3", color: "Цэнхэр", title: "-", number: "-", position: "-", isCaptain: false },
+            { id: 24, name: "Мэргэн", team: "Team 3", color: "Цэнхэр", title: "ТЛА жолооч", number: "-", position: "-", isCaptain: false },
+
+            // TEAM 4
+            { id: 25, name: "Баттулга", team: "Team 4", color: "Улаан", title: "Ээлжийн дарга", number: "-", position: "-", isCaptain: true },
+            { id: 26, name: "Энхмөнх Ганзул", team: "Team 4", color: "Улаан", title: "Борлуулагч", number: "15", position: "Хамгаалагч", isCaptain: false },
+            { id: 27, name: "Эрдэнэжамц Мөнх-Ирээдүй", team: "Team 4", color: "Улаан", title: "Борлуулагч", number: "33", position: "Довтлогч", isCaptain: false },
+            { id: 28, name: "Гүүгээяа Отгондаваа", team: "Team 4", color: "Улаан", title: "Жолооч, туслах", number: "7", position: "Довтлогч", isCaptain: false },
+            { id: 29, name: "Отгонтулга Тэмүүжин", team: "Team 4", color: "Улаан", title: "Жолооч, туслах", number: "5", position: "Довтлогч", isCaptain: false },
+            { id: 30, name: "Баатарсайхан Отгонжаргал", team: "Team 4", color: "Улаан", title: "Сип оператор", number: "22", position: "Хамгаалагч", isCaptain: false },
+            { id: 31, name: "Төгөлдөр", team: "Team 4", color: "Улаан", title: "Борлуулагч", number: "-", position: "-", isCaptain: false }
+        ];
+
+        const teamsInfo = [
+            {
+                id: "Team 1",
+                name: "Team 1",
+                color: "Хар (Black)",
+                bgGradient: "from-slate-900 to-zinc-900 border-zinc-700",
+                badgeBg: "bg-zinc-800 text-zinc-300 border-zinc-600",
+                captain: "Идэр, Шийлэг (Борлуулагч)",
+                accentColor: "text-zinc-300"
+            },
+            {
+                id: "Team 2",
+                name: "Team 2",
+                color: "Цагаан (White)",
+                bgGradient: "from-slate-800 to-slate-900 border-slate-600",
+                badgeBg: "bg-slate-100 text-slate-900 border-white font-bold",
+                captain: "Нэмэхбаяр",
+                accentColor: "text-slate-100"
+            },
+            {
+                id: "Team 3",
+                name: "Team 3",
+                color: "Цэнхэр (Blue)",
+                bgGradient: "from-blue-950/60 to-slate-900 border-blue-800",
+                badgeBg: "bg-blue-600 text-white border-blue-400",
+                captain: "Б.Гантулга (CEO)",
+                accentColor: "text-blue-400"
+            },
+            {
+                id: "Team 4",
+                name: "Team 4",
+                color: "Улаан (Red)",
+                bgGradient: "from-red-950/60 to-slate-900 border-red-800",
+                badgeBg: "bg-red-600 text-white border-red-400",
+                captain: "Баттулга (Ээлжийн дарга)",
+                accentColor: "text-red-400"
+            }
+        ];
+
+        const matchSchedule = [
+            { id: 1, round: "1-р Тоглолт", teamA: "Team 1 (Хар)", teamB: "Team 2 (Цагаан)", scoreA: "-", scoreB: "-", status: "Хүлээгдэж буй" },
+            { id: 2, round: "1-р Тоглолт", teamA: "Team 3 (Цэнхэр)", teamB: "Team 4 (Улаан)", scoreA: "-", scoreB: "-", status: "Хүлээгдэж буй" },
+            { id: 3, round: "2-р Тоглолт", teamA: "Team 1 (Хар)", teamB: "Team 3 (Цэнхэр)", scoreA: "-", scoreB: "-", status: "Хүлээгдэж буй" },
+            { id: 4, round: "2-р Тоглолт", teamA: "Team 2 (Цагаан)", teamB: "Team 4 (Улаан)", scoreA: "-", scoreB: "-", status: "Хүлээгдэж буй" },
+            { id: 5, round: "3-р Тоглолт", teamA: "Team 1 (Хар)", teamB: "Team 4 (Улаан)", scoreA: "-", scoreB: "-", status: "Хүлээгдэж буй" },
+            { id: 6, round: "3-р Тоглолт", teamA: "Team 2 (Цагаан)", teamB: "Team 3 (Цэнхэр)", scoreA: "-", scoreB: "-", status: "Хүлээгдэж буй" }
+        ];
+
+        const initialStandings = [
+            { team: "Team 1 (Хар)", p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 },
+            { team: "Team 2 (Цагаан)", p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 },
+            { team: "Team 3 (Цэнхэр)", p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 },
+            { team: "Team 4 (Улаан)", p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 }
+        ];
+
+        // Init App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTeamCards();
+            renderPlayersTable(rawPlayersData);
+            renderSchedule();
+            renderStandings();
+            document.getElementById('totalPlayersCount').innerText = `${rawPlayersData.length} Тоглогч`;
+        });
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-blue-400', 'bg-blue-600/10', 'border', 'border-blue-500/20');
+                btn.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('text-blue-400', 'bg-blue-600/10', 'border', 'border-blue-500/20');
+        }
+
+        // Render Teams
+        function renderTeamCards() {
+            const container = document.getElementById('teamsContainer');
+            container.innerHTML = teamsInfo.map(t => {
+                const teamPlayers = rawPlayersData.filter(p => p.team === t.id);
+                return `
+                    <div class="glass-card rounded-2xl p-6 border ${t.bgGradient} transition-all duration-300 hover:shadow-xl">
+                        <div class="flex items-center justify-between mb-4 border-b border-slate-800/80 pb-4">
+                            <div>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md border ${t.badgeBg}">${t.color}</span>
+                                <h3 class="text-xl font-black text-white mt-2">${t.name}</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400 block">Ахлагч</span>
+                                <span class="text-sm font-bold ${t.accentColor}">${t.captain}</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Бүрэлдэхүүн (${teamPlayers.length} тоглогч)</h4>
+                            ${teamPlayers.map((p, idx) => `
+                                <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/50 hover:bg-slate-800/60 transition-colors border border-slate-800/40">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-6 h-6 rounded-full bg-slate-800 text-xs font-bold text-slate-400 flex items-center justify-center border border-slate-700">${idx+1}</span>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white flex items-center gap-2">
+                                                ${p.name}
+                                                ${p.isCaptain ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold">Ахлагч</span>' : ''}
+                                            </div>
+                                            <div class="text-xs text-slate-400">${p.title !== '-' ? p.title : 'Албан тушаал тэмдэглэгдээгүй'}</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right flex items-center gap-2">
+                                        ${p.number !== '-' ? `<span class="text-xs font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">#${p.number}</span>` : ''}
+                                        ${getPositionBadge(p.position)}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Table
+        function renderPlayersTable(data) {
+            const tbody = document.getElementById('playersTableBody');
+            const noResults = document.getElementById('noResults');
+
+            if (data.length === 0) {
+                tbody.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            tbody.innerHTML = data.map((p, index) => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-mono text-xs text-slate-500">${index + 1}</td>
+                    <td class="px-6 py-4">
+                        <div class="font-bold text-white flex items-center gap-2">
+                            ${p.name}
+                            ${p.isCaptain ? '<i class="fa-solid fa-crown text-amber-400 text-xs" title="Багийн ахлагч"></i>' : ''}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${getTeamBadgeClass(p.team)}">
+                            ${p.team} (${p.color})
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-slate-300">
+                        ${p.title !== '-' ? p.title : '<span class="text-slate-600 italic">Хоосон</span>'}
+                    </td>
+                    <td class="px-6 py-4 font-mono">
+                        ${p.number !== '-' ? `<span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs font-bold text-slate-200">#${p.number}</span>` : '<span class="text-slate-600">-</span>'}
+                    </td>
+                    <td class="px-6 py-4">
+                        ${getPositionBadge(p.position)}
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterPlayers() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const selectedTeam = document.getElementById('teamFilter').value;
+            const selectedPosition = document.getElementById('positionFilter').value;
+
+            const filtered = rawPlayersData.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(query) || (p.title !== '-' && p.title.toLowerCase().includes(query));
+                const matchesTeam = selectedTeam === 'ALL' || p.team === selectedTeam;
+                
+                let matchesPos = true;
+                if (selectedPosition === 'Хаалгагч') matchesPos = p.position === 'Хаалгагч';
+                else if (selectedPosition === 'Хамгаалагч') matchesPos = p.position === 'Хамгаалагч';
+                else if (selectedPosition === 'Довтлогч') matchesPos = p.position === 'Довтлогч';
+                else if (selectedPosition === 'Мэдээлэлгүй') matchesPos = p.position === '-';
+
+                return matchesSearch && matchesTeam && matchesPos;
+            });
+
+            renderPlayersTable(filtered);
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('matchesContainer');
+            container.innerHTML = matchSchedule.map(m => `
+                <div class="glass-card rounded-xl p-5 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="text-xs font-bold text-blue-400 uppercase tracking-widest">${m.round}</div>
+                    
+                    <div class="flex items-center justify-center gap-6 w-full md:w-auto">
+                        <div class="text-right w-1/3 md:w-48 font-bold text-slate-200 text-sm md:text-base">${m.teamA}</div>
+                        <div class="bg-slate-900 border border-slate-700 px-4 py-2 rounded-xl text-center font-mono font-black text-lg text-amber-400 shadow-inner">
+                            ${m.scoreA} : ${m.scoreB}
+                        </div>
+                        <div class="text-left w-1/3 md:w-48 font-bold text-slate-200 text-sm md:text-base">${m.teamB}</div>
+                    </div>
+
+                    <div class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                        ${m.status}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderStandings() {
+            const tbody = document.getElementById('standingsTableBody');
+            tbody.innerHTML = initialStandings.map((s, idx) => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-extrabold text-slate-400">${idx + 1}</td>
+                    <td class="px-6 py-4 font-bold text-white">${s.team}</td>
+                    <td class="px-4 py-4 text-center font-mono text-slate-300">${s.p}</td>
+                    <td class="px-4 py-4 text-center font-mono text-emerald-400">${s.w}</td>
+                    <td class="px-4 py-4 text-center font-mono text-amber-400">${s.d}</td>
+                    <td class="px-4 py-4 text-center font-mono text-red-400">${s.l}</td>
+                    <td class="px-4 py-4 text-center font-mono text-slate-300">${s.gf}</td>
+                    <td class="px-4 py-4 text-center font-mono text-slate-300">${s.ga}</td>
+                    <td class="px-4 py-4 text-center font-mono text-slate-300">${s.gd}</td>
+                    <td class="px-6 py-4 text-center font-mono font-black text-blue-400 text-base">${s.pts}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Helpers
+        function getPositionBadge(position) {
+            if (position === 'Хаалгагч') {
+                return `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold"><i class="fa-solid fa-hand-paper text-[10px] mr-1"></i>Хаалгагч</span>`;
+            } else if (position === 'Хамгаалагч') {
+                return `<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-semibold"><i class="fa-solid fa-shield text-[10px] mr-1"></i>Хамгаалагч</span>`;
+            } else if (position === 'Довтлогч') {
+                return `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-semibold"><i class="fa-solid fa-futbol text-[10px] mr-1"></i>Довтлогч</span>`;
+            }
+            return `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-500 border border-slate-700 text-xs font-medium">Тодорхойгүй</span>`;
+        }
+
+        function getTeamBadgeClass(team) {
+            switch (team) {
+                case 'Team 1': return 'bg-zinc-800 text-zinc-300 border border-zinc-700';
+                case 'Team 2': return 'bg-slate-200 text-slate-900 font-bold';
+                case 'Team 3': return 'bg-blue-600/30 text-blue-300 border border-blue-500/30';
+                case 'Team 4': return 'bg-red-600/30 text-red-300 border border-red-500/30';
+                default: return 'bg-slate-800 text-slate-300';
+            }
+        }
+    </script>
+</body>
+</html>
