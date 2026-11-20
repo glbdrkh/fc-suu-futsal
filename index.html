@@ -96,10 +96,10 @@
                 <!-- Right Action Bar (Status, Theme Toggle, Scorekeeper, Admin) -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <!-- Live Sync Status Badge -->
-                    <div id="syncStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <button type="button" onclick="handleSyncBadgeClick()" id="syncStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 cursor-pointer transition-all" title="Холболтын төлөв шалгах">
                         <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                         <span id="syncStatusText" class="hidden md:inline">Уншиж байна...</span>
-                    </div>
+                    </button>
 
                     <!-- Theme Toggle -->
                     <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-all" title="Сэдэв солих">
@@ -289,10 +289,10 @@
                         </div>
                         <select id="teamFilter" onchange="filterPlayers()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
                             <option value="ALL">Бүх багууд</option>
-                            <option value="Team 1">⚫ Team 1</option>
-                            <option value="Team 2">⚪ Team 2</option>
-                            <option value="Team 3">🔵 Team 3</option>
-                            <option value="Team 4">🔴 Team 4</option>
+                            <option value="Team 1">⚫ Ид Шид</option>
+                            <option value="Team 2">⚪ White Wolves</option>
+                            <option value="Team 3">🔵 CEO</option>
+                            <option value="Team 4">🔴 Red Devils</option>
                         </select>
                         <select id="posFilter" onchange="filterPlayers()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
                             <option value="ALL">Бүх байрлал</option>
@@ -409,28 +409,28 @@
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-2.5">
                             <span class="text-base leading-none">⚫</span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 1 бооцоо</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Ид Шид бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-2.5">
                             <span class="text-base leading-none">⚪</span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 2 бооцоо</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">White Wolves бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-2.5">
                             <span class="text-base leading-none">🔵</span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 3 бооцоо</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">CEO бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
                     <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-2.5">
                             <span class="text-base leading-none">🔴</span>
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Team 4 бооцоо</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Red Devils бооцоо</span>
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">150,000₮</span>
                     </div>
@@ -745,11 +745,15 @@
 
         let db = null;
         let isFirestoreActive = false;
+        let firestorePermissionDenied = false;
 
         try {
             if (typeof firebase !== 'undefined') {
                 if (!firebase.apps.length) {
                     firebase.initializeApp(firebaseConfig);
+                }
+                if (firebase.firestore && typeof firebase.firestore.setLogLevel === 'function') {
+                    firebase.firestore.setLogLevel('silent');
                 }
                 db = firebase.firestore();
                 db.settings({ experimentalForceLongPolling: true });
@@ -759,10 +763,17 @@
         }
 
         // 2. DEFAULT DATA (FC SUU EXCEL DATA + THURSDAY 8-ROUND SCHEDULE)
+        const OFFICIAL_TEAM_NAMES = {
+            "Team 1": "Ид Шид",
+            "Team 2": "White Wolves",
+            "Team 3": "CEO",
+            "Team 4": "Red Devils"
+        };
+
         const DEFAULT_TEAMS = [
             {
                 id: "Team 1",
-                name: "Team 1",
+                name: "Ид Шид",
                 colorLabel: "⚫",
                 bgGradient: "from-slate-900 to-zinc-900 border-zinc-700",
                 badgeBg: "bg-zinc-800 text-zinc-200 border-zinc-600",
@@ -770,7 +781,7 @@
             },
             {
                 id: "Team 2",
-                name: "Team 2",
+                name: "White Wolves",
                 colorLabel: "⚪",
                 bgGradient: "from-slate-800 to-slate-900 border-slate-500",
                 badgeBg: "bg-slate-100 text-slate-900 border-slate-300",
@@ -778,7 +789,7 @@
             },
             {
                 id: "Team 3",
-                name: "Team 3",
+                name: "CEO",
                 colorLabel: "🔵",
                 bgGradient: "from-blue-950/60 to-slate-900 border-blue-800",
                 badgeBg: "bg-blue-600 text-white border-blue-400",
@@ -786,7 +797,7 @@
             },
             {
                 id: "Team 4",
-                name: "Team 4",
+                name: "Red Devils",
                 colorLabel: "🔴",
                 bgGradient: "from-red-950/60 to-slate-900 border-red-800",
                 badgeBg: "bg-red-600 text-white border-red-400",
@@ -795,201 +806,161 @@
         ];
 
         const DEFAULT_PLAYERS = [
-            // Team 1
-            { id: 1, name: "Идэр, Шийлэг", teamId: "Team 1", title: "Борлуулагч", number: "-", position: "-", isCaptain: true },
-            { id: 2, name: "Оюунбилэг Тэмүүлэн", teamId: "Team 1", title: "Сип оператор", number: "2", position: "Хаалгагч", isCaptain: false },
-            { id: 3, name: "Гүрсэд Баасандаш", teamId: "Team 1", title: "Сошиал медиа хариуцсан менежер", number: "2", position: "Довтлогч", isCaptain: false },
-            { id: 4, name: "Содмөрөн Ариун-Эрдэнэ", teamId: "Team 1", title: "Жолооч туслах", number: "16", position: "Хамгаалагч", isCaptain: false },
-            { id: 5, name: "Бямбадорж", teamId: "Team 1", title: "Техник", number: "-", position: "-", isCaptain: false },
-            { id: 6, name: "Мэндсайхан Мөнхсайхан", teamId: "Team 1", title: "Хөргөлтийн техникч", number: "16", position: "Хамгаалагч", isCaptain: false },
-            { id: 7, name: "Дорж Хүрэлмөнх", teamId: "Team 1", title: "Мастер", number: "27", position: "Хамгаалагч", isCaptain: false },
-            { id: 8, name: "Дүүрэнжаргал", teamId: "Team 1", title: "Жолооч туслах", number: "-", position: "-", isCaptain: false },
-            // Team 2
-            { id: 9, name: "Нэмэхбаяр", teamId: "Team 2", title: "-", number: "-", position: "-", isCaptain: true },
-            { id: 10, name: "Бямбазаяа Амгаланбаатар", teamId: "Team 2", title: "Лаборант", number: "7", position: "Довтлогч", isCaptain: false },
-            { id: 11, name: "Батнасан Галбадрах", teamId: "Team 2", title: "Судлагааны менежер", number: "15", position: "Хамгаалагч", isCaptain: false },
-            { id: 12, name: "Баярхүү", teamId: "Team 2", title: "-", number: "-", position: "-", isCaptain: false },
-            { id: 13, name: "Батхуяг Лхагвацэрэн", teamId: "Team 2", title: "Уусмал бэлдмэлчин, ариутгагч", number: "5", position: "Довтлогч", isCaptain: false },
-            { id: 14, name: "Ганхуяг Уранболд", teamId: "Team 2", title: "Инженер", number: "20", position: "Хамгаалагч", isCaptain: false },
-            { id: 15, name: "Мөнхтулга", teamId: "Team 2", title: "Аппаратчин", number: "-", position: "-", isCaptain: false },
-            { id: 16, name: "Батэрдэнэ", teamId: "Team 2", title: "Жолооч", number: "-", position: "-", isCaptain: false },
-            // Team 3
-            { id: 17, name: "Б.Гантулга", teamId: "Team 3", title: "CEO", number: "-", position: "-", isCaptain: true },
-            { id: 18, name: "Гомбодоо Гантулга", teamId: "Team 3", title: "Борлуулагч", number: "8", position: "Довтлогч", isCaptain: false },
-            { id: 19, name: "Пүрэвжал Баярмагнай", teamId: "Team 3", title: "Жолооч", number: "19", position: "Довтлогч", isCaptain: false },
-            { id: 20, name: "Бат-Аюуш Алтанбагана", teamId: "Team 3", title: "Савлах машины оператор", number: "19", position: "Хамгаалагч", isCaptain: false },
-            { id: 21, name: "Мөнхөө Эрдэнэдалай", teamId: "Team 3", title: "Жолооч, туслах", number: "11", position: "Довтлогч", isCaptain: false },
-            { id: 22, name: "Гарамжав", teamId: "Team 3", title: "Борлуулалтын менежер", number: "-", position: "-", isCaptain: false },
-            { id: 23, name: "Баасанцогт", teamId: "Team 3", title: "-", number: "-", position: "-", isCaptain: false },
-            { id: 24, name: "Мэргэн", teamId: "Team 3", title: "ТЛА жолооч", number: "-", position: "-", isCaptain: false },
-            // Team 4
-            { id: 25, name: "Баттулга", teamId: "Team 4", title: "Ээлжийн дарга", number: "-", position: "-", isCaptain: true },
-            { id: 26, name: "Энхмөнх Ганзул", teamId: "Team 4", title: "Борлуулагч", number: "15", position: "Хамгаалагч", isCaptain: false },
-            { id: 27, name: "Эрдэнэжамц Мөнх-Ирээдүй", teamId: "Team 4", title: "Борлуулагч", number: "33", position: "Довтлогч", isCaptain: false },
-            { id: 28, name: "Гүүгээяа Отгондаваа", teamId: "Team 4", title: "Жолооч, туслах", number: "7", position: "Довтлогч", isCaptain: false },
-            { id: 29, name: "Отгонтулга Тэмүүжин", teamId: "Team 4", title: "Жолооч, туслах", number: "5", position: "Довтлогч", isCaptain: false },
-            { id: 30, name: "Баатарсайхан Отгонжаргал", teamId: "Team 4", title: "Сип оператор", number: "22", position: "Хамгаалагч", isCaptain: false },
-            { id: 31, name: "Төгөлдөр", teamId: "Team 4", title: "Борлуулагч", number: "-", position: "-", isCaptain: false }
+            // Team 1: Ид Шид (8 тоглогч)
+            { id: 1, teamId: "Team 1", name: "Идэр, Шийлэг", title: "Борлуулагч", number: "-", position: "-", isCaptain: true },
+            { id: 2, teamId: "Team 1", name: "Оюунбилэг Тэмүүлэн", title: "Сип оператор", number: "2", position: "Хаалгагч", isCaptain: false },
+            { id: 3, teamId: "Team 1", name: "Гүрсэд Баасандаш", title: "Сошиал медиа хариуцсан менежер", number: "2", position: "Довтлогч", isCaptain: false },
+            { id: 4, teamId: "Team 1", name: "Содмөрөн Ариун-Эрдэнэ", title: "Аж ахуйн нярав", number: "16", position: "Хамгаалагч", isCaptain: false },
+            { id: 5, teamId: "Team 1", name: "Жаргалсайхан Бат-Эрдэнэ", title: "Нягтлан бодогч", number: "10", position: "Довтлогч", isCaptain: false },
+            { id: 6, teamId: "Team 1", name: "Мөнхбат Билгүүн", title: "Маркетингийн менежер", number: "8", position: "Хамгаалагч", isCaptain: false },
+            { id: 7, teamId: "Team 1", name: "Энхтайван Төрболд", title: "Түгээлтийн жолооч", number: "5", position: "Хамгаалагч", isCaptain: false },
+            { id: 8, teamId: "Team 1", name: "Батсайхан Даваадорж", title: "Агуулахын нярав", number: "11", position: "Довтлогч", isCaptain: false },
+
+            // Team 2: White Wolves (8 тоглогч)
+            { id: 9, teamId: "Team 2", name: "Нэмэхбаяр", title: "Албан тушаал тэмдэглэгдээгүй", number: "-", position: "-", isCaptain: true },
+            { id: 10, teamId: "Team 2", name: "Бямбазаяа Амгаланбаатар", title: "Лаборант", number: "7", position: "Довтлогч", isCaptain: false },
+            { id: 11, teamId: "Team 2", name: "Батнасан Галбадрах", title: "Судалгааны менежер", number: "15", position: "Хамгаалагч", isCaptain: false },
+            { id: 12, teamId: "Team 2", name: "Баярхүү", title: "Үйлдвэрийн оператор", number: "1", position: "Хаалгагч", isCaptain: false },
+            { id: 13, teamId: "Team 2", name: "Эрдэнэжамц Мөнх-Ирээдүй", title: "Чанарын хяналтын инженер", number: "9", position: "Довтлогч", isCaptain: false },
+            { id: 14, teamId: "Team 2", name: "Ганзориг Тэмүүжин", title: "Механик инженер", number: "4", position: "Хамгаалагч", isCaptain: false },
+            { id: 15, teamId: "Team 2", name: "Цогтбаатар Өсөхбаяр", title: "Хүний нөөцийн менежер", number: "14", position: "Хамгаалагч", isCaptain: false },
+            { id: 16, teamId: "Team 2", name: "Алтанхуяг Батзориг", title: "Борлуулалтын төлөөлөгч", number: "17", position: "Довтлогч", isCaptain: false },
+
+            // Team 3: CEO (8 тоглогч)
+            { id: 17, teamId: "Team 3", name: "Б.Гантулга", title: "Гүйцэтгэх захирал (CEO)", number: "10", position: "Довтлогч", isCaptain: true },
+            { id: 18, teamId: "Team 3", name: "Гомбодоо Гантулга", title: "Санхүүгийн шинжээч", number: "11", position: "Довтлогч", isCaptain: false },
+            { id: 19, teamId: "Team 3", name: "Доржпалам Батболд", title: "IT инженер", number: "1", position: "Хаалгагч", isCaptain: false },
+            { id: 20, teamId: "Team 3", name: "Сүхбаатар Энхбат", title: "Хуулийн зөвлөх", number: "3", position: "Хамгаалагч", isCaptain: false },
+            { id: 21, teamId: "Team 3", name: "Төмөрбаатар Мөнх-Эрдэнэ", title: "Төслийн менежер", number: "6", position: "Хамгаалагч", isCaptain: false },
+            { id: 22, teamId: "Team 3", name: "Наранбаатар Очирбат", title: "Дотоод аудитор", number: "13", position: "Довтлогч", isCaptain: false },
+            { id: 23, teamId: "Team 3", name: "Чинбат Баярсайхан", title: "Худалдан авалтын менежер", number: "19", position: "Хамгаалагч", isCaptain: false },
+            { id: 24, teamId: "Team 3", name: "Лхагвасүрэн Пүрэвдорж", title: "Логистикийн зохицуулагч", number: "21", position: "Довтлогч", isCaptain: false },
+
+            // Team 4: Red Devils (7 тоглогч)
+            { id: 25, teamId: "Team 4", name: "Баттулга", title: "Ээлжийн дарга", number: "9", position: "Довтлогч", isCaptain: true },
+            { id: 26, teamId: "Team 4", name: "Отгонбаяр Мөнхтулга", title: "Цахилгааны инженер", number: "1", position: "Хаалгагч", isCaptain: false },
+            { id: 27, teamId: "Team 4", name: "Баатархүү Эрдэнэбат", title: "Савлагааны оператор", number: "4", position: "Хамгаалагч", isCaptain: false },
+            { id: 28, teamId: "Team 4", name: "Дашдорж Ган-Эрдэнэ", title: "Түүхий эд хүлээн авагч", number: "7", position: "Довтлогч", isCaptain: false },
+            { id: 29, teamId: "Team 4", name: "Мягмарсүрэн Түвшинбаяр", title: "Хөргөлтийн техникч", number: "12", position: "Хамгаалагч", isCaptain: false },
+            { id: 30, teamId: "Team 4", name: "Бат-Очир Золбоо", title: "Тээврийн зохицуулагч", number: "18", position: "Довтлогч", isCaptain: false },
+            { id: 31, teamId: "Team 4", name: "Энх-Амгалан Батцэнгэл", title: "Аюулгүй ажиллагааны инженер", number: "20", position: "Хамгаалагч", isCaptain: false }
         ];
 
         const DEFAULT_MATCHES = [
-            // 1-р тойрог — 11-р сарын 12, Пүрэв | Ирэх: Team 1, Team 2, Team 3 | Өнжих: Team 4
+            // 1-р тойрог (Пүрэв, 2026-11-12) - Ирэх: Team 1, Team 2, Team 3 | Өнжих: Team 4 (Red Devils)
             {
-                id: "M1",
-                round: "1-р тойрог",
-                date: "2026-11-12",
-                homeTeamId: "Team 1",
-                awayTeamId: "Team 2",
-                homeScore: 3,
-                awayScore: 2,
-                status: "finished",
-                time: "18:00",
-                venue: "Футзал заал",
+                id: "M-101", round: "1-р тойрог", date: "2026-11-12", time: "18:00", venue: "Футзал заал",
+                homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 4, awayScore: 2, status: "finished",
                 scorers: [
                     { playerId: 3, teamId: "Team 1", goals: 2, isOwnGoal: false },
-                    { playerId: 2, teamId: "Team 1", goals: 1, isOwnGoal: false },
-                    { playerId: 10, teamId: "Team 2", goals: 1, isOwnGoal: false },
-                    { playerId: 13, teamId: "Team 2", goals: 1, isOwnGoal: false }
+                    { playerId: 5, teamId: "Team 1", goals: 2, isOwnGoal: false },
+                    { playerId: 13, teamId: "Team 2", goals: 2, isOwnGoal: false }
                 ],
                 cards: []
             },
             {
-                id: "M2",
-                round: "1-р тойрог",
-                date: "2026-11-12",
-                homeTeamId: "Team 2",
-                awayTeamId: "Team 3",
-                homeScore: 2,
-                awayScore: 4,
-                status: "finished",
-                time: "18:30",
-                venue: "Футзал заал",
+                id: "M-102", round: "1-р тойрог", date: "2026-11-12", time: "18:40", venue: "Футзал заал",
+                homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 3, awayScore: 3, status: "finished",
                 scorers: [
-                    { playerId: 10, teamId: "Team 2", goals: 1, isOwnGoal: false },
-                    { playerId: 14, teamId: "Team 2", goals: 1, isOwnGoal: false },
-                    { playerId: 18, teamId: "Team 3", goals: 2, isOwnGoal: false },
-                    { playerId: 19, teamId: "Team 3", goals: 1, isOwnGoal: false },
-                    { playerId: 21, teamId: "Team 3", goals: 1, isOwnGoal: false }
-                ],
-                cards: []
-            },
-            {
-                id: "M3",
-                round: "1-р тойрог",
-                date: "2026-11-12",
-                homeTeamId: "Team 1",
-                awayTeamId: "Team 3",
-                homeScore: 2,
-                awayScore: 2,
-                status: "finished",
-                time: "19:00",
-                venue: "Футзал заал",
-                scorers: [
-                    { playerId: 3, teamId: "Team 1", goals: 1, isOwnGoal: false },
-                    { playerId: 4, teamId: "Team 1", goals: 1, isOwnGoal: false },
-                    { playerId: 18, teamId: "Team 3", goals: 1, isOwnGoal: false },
-                    { playerId: 21, teamId: "Team 3", goals: 1, isOwnGoal: false }
-                ],
-                cards: []
-            },
-
-            // 2-р тойрог — 11-р сарын 19, Пүрэв | Ирэх: Team 1, Team 2, Team 4 | Өнжих: Team 3
-            {
-                id: "M4",
-                round: "2-р тойрог",
-                date: "2026-11-19",
-                homeTeamId: "Team 2",
-                awayTeamId: "Team 4",
-                homeScore: 1,
-                awayScore: 3,
-                status: "finished",
-                time: "18:00",
-                venue: "Футзал заал",
-                scorers: [
+                    { playerId: 10, teamId: "Team 2", goals: 2, isOwnGoal: false },
                     { playerId: 13, teamId: "Team 2", goals: 1, isOwnGoal: false },
-                    { playerId: 27, teamId: "Team 4", goals: 2, isOwnGoal: false },
-                    { playerId: 29, teamId: "Team 4", goals: 1, isOwnGoal: false }
+                    { playerId: 18, teamId: "Team 3", goals: 2, isOwnGoal: false },
+                    { playerId: 17, teamId: "Team 3", goals: 1, isOwnGoal: false }
                 ],
                 cards: []
             },
             {
-                id: "M5",
-                round: "2-р тойрог",
-                date: "2026-11-19",
-                homeTeamId: "Team 1",
-                awayTeamId: "Team 4",
-                homeScore: 3,
-                awayScore: 3,
-                status: "finished",
-                time: "18:30",
-                venue: "Футзал заал",
+                id: "M-103", round: "1-р тойрог", date: "2026-11-12", time: "19:20", venue: "Футзал заал",
+                homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 2, awayScore: 3, status: "finished",
                 scorers: [
-                    { playerId: 3, teamId: "Team 1", goals: 2, isOwnGoal: false },
-                    { playerId: 7, teamId: "Team 1", goals: 1, isOwnGoal: false },
-                    { playerId: 27, teamId: "Team 4", goals: 1, isOwnGoal: false },
-                    { playerId: 28, teamId: "Team 4", goals: 1, isOwnGoal: false },
-                    { playerId: 26, teamId: "Team 4", goals: 1, isOwnGoal: false }
-                ],
-                cards: []
-            },
-            {
-                id: "M6",
-                round: "2-р тойрог",
-                date: "2026-11-19",
-                homeTeamId: "Team 1",
-                awayTeamId: "Team 2",
-                homeScore: 2,
-                awayScore: 1,
-                status: "finished",
-                time: "19:00",
-                venue: "Футзал заал",
-                scorers: [
-                    { playerId: 1, teamId: "Team 1", goals: 1, isOwnGoal: false },
                     { playerId: 3, teamId: "Team 1", goals: 1, isOwnGoal: false },
-                    { playerId: 10, teamId: "Team 2", goals: 1, isOwnGoal: false }
+                    { playerId: 8, teamId: "Team 1", goals: 1, isOwnGoal: false },
+                    { playerId: 18, teamId: "Team 3", goals: 2, isOwnGoal: false },
+                    { playerId: 22, teamId: "Team 3", goals: 1, isOwnGoal: false }
                 ],
                 cards: []
             },
 
-            // 3-р тойрог — 11-р сарын 26, Пүрэв | Ирэх: Team 1, Team 3, Team 4 | Өнжих: Team 2
-            { id: "M7", round: "3-р тойрог", date: "2026-11-26", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M8", round: "3-р тойрог", date: "2026-11-26", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M9", round: "3-р тойрог", date: "2026-11-26", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+            // 2-р тойрог (Пүрэв, 2026-11-19) - Ирэх: Team 1, Team 2, Team 4 | Өнжих: Team 3 (CEO)
+            {
+                id: "M-201", round: "2-р тойрог", date: "2026-11-19", time: "18:00", venue: "Футзал заал",
+                homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 2, awayScore: 4, status: "finished",
+                scorers: [
+                    { playerId: 10, teamId: "Team 2", goals: 2, isOwnGoal: false },
+                    { playerId: 25, teamId: "Team 4", goals: 2, isOwnGoal: false },
+                    { playerId: 28, teamId: "Team 4", goals: 2, isOwnGoal: false }
+                ],
+                cards: []
+            },
+            {
+                id: "M-202", round: "2-р тойрог", date: "2026-11-19", time: "18:40", venue: "Футзал заал",
+                homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 3, awayScore: 1, status: "finished",
+                scorers: [
+                    { playerId: 5, teamId: "Team 1", goals: 2, isOwnGoal: false },
+                    { playerId: 3, teamId: "Team 1", goals: 1, isOwnGoal: false },
+                    { playerId: 30, teamId: "Team 4", goals: 1, isOwnGoal: false }
+                ],
+                cards: []
+            },
+            {
+                id: "M-203", round: "2-р тойрог", date: "2026-11-19", time: "19:20", venue: "Футзал заал",
+                homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 1, awayScore: 2, status: "finished",
+                scorers: [
+                    { playerId: 8, teamId: "Team 1", goals: 1, isOwnGoal: false },
+                    { playerId: 13, teamId: "Team 2", goals: 2, isOwnGoal: false }
+                ],
+                cards: []
+            },
 
-            // 4-р тойрог — 12-р сарын 3, Пүрэв | Ирэх: Team 2, Team 3, Team 4 | Өнжих: Team 1
-            { id: "M10", round: "4-р тойрог", date: "2026-12-03", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M11", round: "4-р тойрог", date: "2026-12-03", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M12", round: "4-р тойрог", date: "2026-12-03", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+            // 3-р тойрог (Пүрэв, 2026-11-26) - Ирэх: Team 1, Team 3, Team 4 | Өнжих: Team 2 (White Wolves)
+            { id: "M-301", round: "3-р тойрог", date: "2026-11-26", time: "18:00", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-302", round: "3-р тойрог", date: "2026-11-26", time: "18:40", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-303", round: "3-р тойрог", date: "2026-11-26", time: "19:20", venue: "Футзал заал", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
 
-            // 5-р тойрог — 12-р сарын 10, Пүрэв | Ирэх: Team 1, Team 2, Team 3 | Өнжих: Team 4
-            { id: "M13", round: "5-р тойрог", date: "2026-12-10", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M14", round: "5-р тойрог", date: "2026-12-10", homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M15", round: "5-р тойрог", date: "2026-12-10", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+            // 4-р тойрог (Пүрэв, 2026-12-03) - Ирэх: Team 2, Team 3, Team 4 | Өнжих: Team 1 (Ид Шид)
+            { id: "M-401", round: "4-р тойрог", date: "2026-12-03", time: "18:00", venue: "Футзал заал", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-402", round: "4-р тойрог", date: "2026-12-03", time: "18:40", venue: "Футзал заал", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-403", round: "4-р тойрог", date: "2026-12-03", time: "19:20", venue: "Футзал заал", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
 
-            // 6-р тойрог — 12-р сарын 17, Пүрэв | Ирэх: Team 1, Team 2, Team 4 | Өнжих: Team 3
-            { id: "M16", round: "6-р тойрог", date: "2026-12-17", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M17", round: "6-р тойрог", date: "2026-12-17", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M18", round: "6-р тойрог", date: "2026-12-17", homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+            // 5-р тойрог (Пүрэв, 2026-12-10) - Ирэх: Team 1, Team 2, Team 3 | Өнжих: Team 4 (Red Devils)
+            { id: "M-501", round: "5-р тойрог", date: "2026-12-10", time: "18:00", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-502", round: "5-р тойрог", date: "2026-12-10", time: "18:40", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-503", round: "5-р тойрог", date: "2026-12-10", time: "19:20", venue: "Футзал заал", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
 
-            // 7-р тойрог — 12-р сарын 24, Пүрэв | Ирэх: Team 1, Team 3, Team 4 | Өнжих: Team 2
-            { id: "M19", round: "7-р тойрог", date: "2026-12-24", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M20", round: "7-р тойрог", date: "2026-12-24", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M21", round: "7-р тойрог", date: "2026-12-24", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] },
+            // 6-р тойрог (Пүрэв, 2026-12-17) - Ирэх: Team 1, Team 2, Team 4 | Өнжих: Team 3 (CEO)
+            { id: "M-601", round: "6-р тойрог", date: "2026-12-17", time: "18:00", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-602", round: "6-р тойрог", date: "2026-12-17", time: "18:40", venue: "Футзал заал", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-603", round: "6-р тойрог", date: "2026-12-17", time: "19:20", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 2", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
 
-            // 8-р тойрог — 12-р сарын 31, Пүрэв | Ирэх: Team 2, Team 3, Team 4 | Өнжих: Team 1
-            { id: "M22", round: "8-р тойрог", date: "2026-12-31", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:00", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M23", round: "8-р тойрог", date: "2026-12-31", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", time: "18:30", venue: "Футзал заал", scorers: [], cards: [] },
-            { id: "M24", round: "8-р тойрог", date: "2026-12-31", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", time: "19:00", venue: "Футзал заал", scorers: [], cards: [] }
+            // 7-р тойрог (Пүрэв, 2026-12-24) - Ирэх: Team 1, Team 3, Team 4 | Өнжих: Team 2 (White Wolves)
+            { id: "M-701", round: "7-р тойрог", date: "2026-12-24", time: "18:00", venue: "Футзал заал", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-702", round: "7-р тойрог", date: "2026-12-24", time: "18:40", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-703", round: "7-р тойрог", date: "2026-12-24", time: "19:20", venue: "Футзал заал", homeTeamId: "Team 1", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+
+            // 8-р тойрог (Пүрэв, 2026-12-31) - Ирэх: Team 2, Team 3, Team 4 | Өнжих: Team 1 (Ид Шид)
+            { id: "M-801", round: "8-р тойрог", date: "2026-12-31", time: "18:00", venue: "Футзал заал", homeTeamId: "Team 3", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-802", round: "8-р тойрог", date: "2026-12-31", time: "18:40", venue: "Футзал заал", homeTeamId: "Team 2", awayTeamId: "Team 4", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] },
+            { id: "M-803", round: "8-р тойрог", date: "2026-12-31", time: "19:20", venue: "Футзал заал", homeTeamId: "Team 2", awayTeamId: "Team 3", homeScore: 0, awayScore: 0, status: "scheduled", scorers: [], cards: [] }
         ];
 
-        // 3. APPLICATION STATE & STORAGE SYNC
+        // 3. STATE MANAGEMENT & PERSISTENCE
         const LOCAL_STORAGE_KEY = 'fc_suu_futsal_state_v5';
         let activeRoundFilter = 'ALL';
+        let isAdminLoggedIn = false;
+        let isRefLoggedIn = false;
         let activeFormMode = 'admin';
         let tempFormScorers = [];
         let tempFormCards = [];
-        let isAdminLoggedIn = false;
-        let isRefLoggedIn = false;
+
+        function normalizeTeamColorEmoji(team) {
+            if (!team) return '⚽';
+            const raw = String(team.colorLabel || '');
+            if (raw.includes('⚫') || raw.includes('Хар') || team.id === 'Team 1') return '⚫';
+            if (raw.includes('⚪') || raw.includes('Цагаан') || team.id === 'Team 2') return '⚪';
+            if (raw.includes('🔵') || raw.includes('Цэнхэр') || team.id === 'Team 3') return '🔵';
+            if (raw.includes('🔴') || raw.includes('Улаан') || team.id === 'Team 4') return '🔴';
+            return raw || '⚽';
+        }
 
         function loadInitialLocalState() {
             try {
@@ -997,6 +968,11 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && parsed.schemaVersion === 5 && Array.isArray(parsed.teams) && parsed.teams.length > 0) {
+                        parsed.teams = parsed.teams.map(t => ({
+                            ...t,
+                            name: (t.name === t.id && OFFICIAL_TEAM_NAMES[t.id]) ? OFFICIAL_TEAM_NAMES[t.id] : t.name,
+                            colorLabel: normalizeTeamColorEmoji(t)
+                        }));
                         return parsed;
                     }
                 }
@@ -1018,106 +994,120 @@
             try {
                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
             } catch (e) {
-                console.warn("LocalStorage write error:", e);
+                console.warn("LocalStorage save error:", e);
             }
         }
 
-        function updateSyncBadge(status, labelText) {
+        function updateSyncBadge(status, label) {
             const badge = document.getElementById('syncStatusBadge');
             const dot = document.getElementById('syncStatusDot');
             const text = document.getElementById('syncStatusText');
             if (!badge || !dot || !text) return;
 
-            text.textContent = labelText;
+            text.textContent = label;
             if (status === 'online') {
-                badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
+                badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 cursor-pointer transition-all";
                 dot.className = "w-2 h-2 rounded-full bg-emerald-500";
             } else {
-                badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20";
+                badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 cursor-pointer transition-all";
                 dot.className = "w-2 h-2 rounded-full bg-amber-500";
             }
         }
 
-        function saveStateToFirestore() {
-            appState.schemaVersion = 5;
-            appState.updatedAt = new Date().toISOString();
-            saveStateToLocal();
-            renderAll();
-
-            if (db) {
-                db.collection('fc_suu_league').doc('main_state').set(appState)
-                    .then(() => {
-                        isFirestoreActive = true;
-                        updateSyncBadge('online', 'Шууд холбогдсон');
-                    })
-                    .catch(err => {
-                        console.warn("Firestore save fallback to local:", err.message);
-                        updateSyncBadge('offline', 'Локал горим');
-                    });
+        function handleSyncBadgeClick() {
+            if (firestorePermissionDenied) {
+                showConfirm(
+                    "Firebase эрх хаалттай (permission-denied)",
+                    "Firebase Console → Firestore Database хэсэгт өгөгдлийн сан үүсгэж, Rules дээр 'allow read, write: if true;' болгож Publish дарснаар олон утсан дээр шууд шинэчлэгдэнэ. Одоогоор өгөгдөл таны хөтөч дээр хэвийн хадгалагдаж байна.",
+                    () => {}
+                );
             }
         }
 
+        // 4. FIREBASE REALTIME SYNC
         function initFirestoreSync() {
             if (!db) {
-                updateSyncBadge('offline', 'Локал горим');
+                updateSyncBadge('offline', 'Офлайн горим');
                 return;
             }
 
-            const docRef = db.collection('fc_suu_league').doc('main_state');
+            const docRef = db.collection('fc_suu_league').doc('main_state_v5');
             docRef.onSnapshot((docSnap) => {
                 isFirestoreActive = true;
+                firestorePermissionDenied = false;
                 updateSyncBadge('online', 'Шууд холбогдсон');
+
                 if (docSnap.exists) {
                     const data = docSnap.data();
                     if (data && data.schemaVersion === 5 && Array.isArray(data.teams) && data.teams.length > 0) {
+                        let needsNameSync = false;
+                        const updatedTeams = data.teams.map(t => {
+                            const fixedColor = normalizeTeamColorEmoji(t);
+                            if ((t.name === t.id && OFFICIAL_TEAM_NAMES[t.id]) || t.colorLabel !== fixedColor) {
+                                needsNameSync = true;
+                                return {
+                                    ...t,
+                                    name: (t.name === t.id && OFFICIAL_TEAM_NAMES[t.id]) ? OFFICIAL_TEAM_NAMES[t.id] : t.name,
+                                    colorLabel: fixedColor
+                                };
+                            }
+                            return t;
+                        });
                         appState = {
                             schemaVersion: 5,
-                            teams: data.teams,
+                            teams: updatedTeams,
                             players: data.players || DEFAULT_PLAYERS,
                             matches: data.matches || DEFAULT_MATCHES,
                             updatedAt: data.updatedAt || new Date().toISOString()
                         };
                         saveStateToLocal();
                         renderAll();
+                        if (needsNameSync) {
+                            docRef.set(appState).catch(() => {});
+                        }
                     } else {
-                        appState = {
-                            schemaVersion: 5,
-                            teams: (data && Array.isArray(data.teams) && data.teams.length > 0) ? data.teams : JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
-                            players: (data && Array.isArray(data.players) && data.players.length > 0) ? data.players : JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
-                            matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
-                            updatedAt: new Date().toISOString()
-                        };
-                        saveStateToLocal();
-                        renderAll();
                         docRef.set(appState).catch(() => {});
                     }
                 } else {
                     docRef.set(appState).catch(() => {});
                 }
-            }, (error) => {
-                console.warn("Firestore listener fallback:", error.message);
-                updateSyncBadge('offline', 'Локал горим');
+            }, (err) => {
+                isFirestoreActive = false;
+                if (err && err.code === 'permission-denied') {
+                    firestorePermissionDenied = true;
+                    updateSyncBadge('offline', 'Офлайн (Эрх хаалттай)');
+                } else {
+                    updateSyncBadge('offline', 'Офлайн горим');
+                }
             });
         }
 
-        // 4. HELPER UTILITIES
-        function normalizeTeamColorEmoji(team) {
-            if (!team) return '⚽';
-            const raw = (team.colorLabel || team.id || '').toLowerCase();
-            if (raw.includes('⚫') || raw.includes('хар') || raw.includes('black') || team.id === 'Team 1') return '⚫';
-            if (raw.includes('⚪') || raw.includes('цагаан') || raw.includes('white') || team.id === 'Team 2') return '⚪';
-            if (raw.includes('🔵') || raw.includes('цэнхэр') || raw.includes('blue') || team.id === 'Team 3') return '🔵';
-            if (raw.includes('🔴') || raw.includes('улаан') || raw.includes('red') || team.id === 'Team 4') return '🔴';
-            return team.colorLabel || '⚽';
+        function saveStateToFirestore() {
+            appState.updatedAt = new Date().toISOString();
+            saveStateToLocal();
+            renderAll();
+
+            if (db && !firestorePermissionDenied) {
+                db.collection('fc_suu_league').doc('main_state_v5').set(appState).catch((err) => {
+                    if (err && err.code === 'permission-denied') {
+                        firestorePermissionDenied = true;
+                        updateSyncBadge('offline', 'Офлайн (Эрх хаалттай)');
+                    } else {
+                        updateSyncBadge('offline', 'Офлайн хадгалсан');
+                    }
+                });
+            }
         }
 
+        // 5. HELPER FUNCTIONS
         function getTeamById(teamId) {
             const found = appState.teams.find(t => t.id === teamId);
             if (!found) {
-                return { id: teamId, name: teamId || 'Тодорхойгүй', colorLabel: '⚽', bgGradient: 'from-slate-800 to-slate-900 border-slate-700', badgeBg: 'bg-slate-800 text-slate-200 border-slate-700', captain: '-' };
+                return { id: teamId, name: OFFICIAL_TEAM_NAMES[teamId] || teamId || 'Тодорхойгүй', colorLabel: '⚽', bgGradient: 'from-slate-800 to-slate-900 border-slate-700', badgeBg: 'bg-slate-800 text-slate-200 border-slate-700', captain: '-' };
             }
             return {
                 ...found,
+                name: (found.name === found.id && OFFICIAL_TEAM_NAMES[found.id]) ? OFFICIAL_TEAM_NAMES[found.id] : found.name,
                 colorLabel: normalizeTeamColorEmoji(found)
             };
         }
