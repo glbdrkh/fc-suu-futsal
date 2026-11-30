@@ -56,12 +56,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        html.dark {
-            color-scheme: dark;
-        }
-        html.light {
-            color-scheme: light;
-        }
+        html.dark { color-scheme: dark; }
+        html.light { color-scheme: light; }
         body {
             background-color: #070c18;
             color: #f1f5f9;
@@ -90,37 +86,19 @@
             background: linear-gradient(to bottom right, rgba(6, 78, 59, 0.8), #131d31, rgba(69, 26, 3, 0.3));
             border: 1px solid rgba(16, 185, 129, 0.35);
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.25);
-            border-radius: 9999px;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
         @keyframes pulseLive {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.35; transform: scale(0.88); }
         }
-        .live-dot {
-            animation: pulseLive 1.3s infinite ease-in-out;
-        }
+        .live-dot { animation: pulseLive 1.3s infinite ease-in-out; }
 
         /* ================= DAY MODE (LIGHT THEME) OVERRIDES ================= */
-        html.light body {
-            background-color: #f1f5f9;
-            color: #0f172a;
-        }
+        html.light body { background-color: #f1f5f9; color: #0f172a; }
         html.light header {
             background-color: rgba(255, 255, 255, 0.94) !important;
             border-color: rgba(15, 23, 42, 0.09) !important;
@@ -143,38 +121,18 @@
             background: linear-gradient(to bottom right, #ecfdf5, #ffffff, #fffbeb) !important;
             border-color: rgba(16, 185, 129, 0.38) !important;
         }
-        html.light .bg-\[\#0f172a\] {
-            background-color: #f8fafc !important;
-        }
-        html.light .bg-\[\#131d31\] {
-            background-color: #ffffff !important;
-        }
-        html.light .bg-\[\#0a101f\] {
-            background-color: #f1f5f9 !important;
-        }
-        html.light .bg-\[\#070c18\] {
-            background-color: #e2e8f0 !important;
-        }
+        html.light .bg-\[\#0f172a\] { background-color: #f8fafc !important; }
+        html.light .bg-\[\#131d31\] { background-color: #ffffff !important; }
+        html.light .bg-\[\#0a101f\] { background-color: #f1f5f9 !important; }
+        html.light .bg-\[\#070c18\] { background-color: #e2e8f0 !important; }
         html.light .bg-slate-800,
-        html.light .bg-slate-800\/80 {
-            background-color: #e2e8f0 !important;
-        }
+        html.light .bg-slate-800\/80 { background-color: #e2e8f0 !important; }
         html.light .hover\:bg-slate-800:hover,
-        html.light .hover\:bg-slate-700:hover {
-            background-color: #e2e8f0 !important;
-        }
-        html.light .hover\:bg-\[\#1c2a44\]:hover {
-            background-color: #f1f5f9 !important;
-        }
-        html.light .hover\:bg-white\/\[0\.03\]:hover {
-            background-color: rgba(15, 23, 42, 0.03) !important;
-        }
-        html.light .bg-black\/80 {
-            background-color: rgba(15, 23, 42, 0.52) !important;
-        }
-        html.light .bg-black\/85 {
-            background-color: rgba(15, 23, 42, 0.58) !important;
-        }
+        html.light .hover\:bg-slate-700:hover { background-color: #e2e8f0 !important; }
+        html.light .hover\:bg-\[\#1c2a44\]:hover { background-color: #f1f5f9 !important; }
+        html.light .hover\:bg-white\/\[0\.03\]:hover { background-color: rgba(15, 23, 42, 0.03) !important; }
+        html.light .bg-black\/80 { background-color: rgba(15, 23, 42, 0.52) !important; }
+        html.light .bg-black\/85 { background-color: rgba(15, 23, 42, 0.58) !important; }
         html.light .border-white\/\[0\.05\],
         html.light .border-white\/\[0\.06\],
         html.light .border-white\/\[0\.07\],
@@ -182,51 +140,26 @@
         html.light .border-white\/\[0\.1\],
         html.light .border-white\/\[0\.15\],
         html.light .border-white\/20,
-        html.light .hover\:border-white\/20:hover {
-            border-color: rgba(15, 23, 42, 0.11) !important;
-        }
-        html.light .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) {
-            border-color: rgba(15, 23, 42, 0.08) !important;
-        }
+        html.light .hover\:border-white\/20:hover { border-color: rgba(15, 23, 42, 0.11) !important; }
+        html.light .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.08) !important; }
         html.light .text-white,
         html.light .text-slate-100,
-        html.light .text-slate-200 {
-            color: #0f172a !important;
-        }
-        html.light .hover\:text-white:hover {
-            color: #0f172a !important;
-        }
-        html.light .text-slate-300 {
-            color: #334155 !important;
-        }
+        html.light .text-slate-200 { color: #0f172a !important; }
+        html.light .hover\:text-white:hover { color: #0f172a !important; }
+        html.light .text-slate-300 { color: #334155 !important; }
         html.light .text-slate-400,
-        html.light .text-slate-500 {
-            color: #64748b !important;
-        }
+        html.light .text-slate-500 { color: #64748b !important; }
         html.light .text-emerald-400,
-        html.light .text-emerald-300 {
-            color: #059669 !important;
-        }
+        html.light .text-emerald-300 { color: #059669 !important; }
         html.light .hover\:text-emerald-300:hover,
-        html.light .hover\:text-emerald-400:hover {
-            color: #047857 !important;
-        }
+        html.light .hover\:text-emerald-400:hover { color: #047857 !important; }
         html.light .text-amber-400,
-        html.light .text-amber-300 {
-            color: #d97706 !important;
-        }
+        html.light .text-amber-300 { color: #d97706 !important; }
         html.light .text-rose-400,
-        html.light .text-rose-300 {
-            color: #e11d48 !important;
-        }
-        html.light .text-blue-400 {
-            color: #2563eb !important;
-        }
+        html.light .text-rose-300 { color: #e11d48 !important; }
+        html.light .text-blue-400 { color: #2563eb !important; }
         html.light input::placeholder,
-        html.light textarea::placeholder {
-            color: #94a3b8 !important;
-        }
-        /* Keep crisp white text on solid colored buttons, badges, emblems & toasts in Day Mode */
+        html.light textarea::placeholder { color: #94a3b8 !important; }
         html.light .suu-emblem,
         html.light .bg-emerald-600,
         html.light .bg-emerald-500,
@@ -234,13 +167,9 @@
         html.light .bg-rose-500,
         html.light .bg-amber-600,
         html.light .bg-slate-600,
-        html.light #toastContainer .text-white {
-            color: #ffffff !important;
-        }
+        html.light #toastContainer .text-white,
         html.light .bg-emerald-600 .text-white,
-        html.light .bg-rose-600 .text-white {
-            color: #ffffff !important;
-        }
+        html.light .bg-rose-600 .text-white { color: #ffffff !important; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
@@ -248,7 +177,6 @@
     <!-- ================= STICKY HEADER & 4-TAB NAVIGATION ================= -->
     <header class="sticky top-0 z-40 bg-[#0f172a]/95 backdrop-blur-xl border-b border-white/[0.08]">
         <div class="max-w-5xl mx-auto px-3 sm:px-5">
-            <!-- Top Brand & Controls Row -->
             <div class="flex items-center justify-between h-16 gap-2">
                 <!-- Left: Emblem + League Title -->
                 <div onclick="switchMainTab('schedule')" class="flex items-center gap-2.5 cursor-pointer min-w-0 group">
@@ -270,19 +198,16 @@
                     </div>
                 </div>
 
-                <!-- Right: Static Sync Indicator + Day/Night Toggle + Auth Controls -->
+                <!-- Right: Sync Indicator + Day/Night Toggle + Auth Controls -->
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <!-- Strictly Non-Clickable Static Connection Status Badge -->
                     <div id="syncStatusBadge" aria-live="polite" class="pointer-events-none select-none flex items-center gap-1 px-2 py-1 rounded-full text-[10px] sm:text-[11px] font-display font-bold bg-amber-500/10 text-amber-400 border border-amber-500/25">
                         <span id="syncStatusLabel">🟡 Офлайн</span>
                     </div>
 
-                    <!-- Day / Night Mode Toggle -->
                     <button type="button" id="themeToggleBtn" onclick="toggleThemeMode()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#131d31] hover:bg-[#1c2a44] border border-white/[0.08] text-amber-400 flex items-center justify-center transition-colors shrink-0" title="Өдөр / Шөнийн горим солих" aria-label="Өдөр / Шөнийн горим солих">
                         <i id="themeToggleIcon" class="fa-solid fa-sun text-xs sm:text-sm"></i>
                     </button>
 
-                    <!-- Dynamic Login / Admin Panel Button -->
                     <div id="headerAuthControls" class="flex items-center gap-1.5"></div>
                 </div>
             </div>
@@ -314,7 +239,6 @@
 
         <!-- ================= TAB 1: ТОГЛОЛТЫН ХУВААРЬ ================= -->
         <section id="tab-schedule" class="space-y-3.5">
-            <!-- Header & Collapsible Round Attendance Toggle -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h2 id="schedTitle" class="text-lg sm:text-xl font-display font-extrabold text-white">
@@ -325,13 +249,11 @@
                     </p>
                 </div>
 
-                <!-- Collapsed by default toggle button -->
                 <button type="button" onclick="toggleAttendanceDrawer()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-[#131d31] hover:bg-[#1c2a44] border border-white/[0.08] text-emerald-400 text-xs font-display font-bold flex items-center gap-1.5 transition-colors">
                     <span id="attendanceToggleLabel">📅 Тойргийн ирц хураангуй харах ▾</span>
                 </button>
             </div>
 
-            <!-- Collapsible Round Attendance Summary Drawer (HIDDEN BY DEFAULT) -->
             <div id="attendanceDrawer" class="hidden fotmob-card rounded-2xl p-3.5 sm:p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <span id="attendanceDrawerTitle" class="text-[11px] font-display font-bold uppercase tracking-wider text-slate-400">
@@ -347,7 +269,7 @@
             <!-- Horizontal Round Filter Pills ("Бүх тойрог" FIRST!) -->
             <div id="roundPillsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
 
-            <!-- Active Team Filter Banner (Shown when user clicks "Хуваарь харах →" from Teams tab) -->
+            <!-- Active Team Filter Banner -->
             <div id="teamScheduleFilterBanner" class="hidden"></div>
 
             <!-- FotMob Round Cards & Expandable Match Rows -->
@@ -367,7 +289,6 @@
                         </p>
                     </div>
 
-                    <!-- 3 View Modes Segmented Bar: Товч | Дэлгэрэнгүй | Сүүлийн 5 тоглолт -->
                     <div class="inline-flex p-1 rounded-xl bg-[#0f172a] border border-white/[0.08] self-start sm:self-auto">
                         <button type="button" onclick="setTableMode('compact')" id="tmode-compact" class="px-3 py-1.5 rounded-lg text-xs font-display font-bold transition-all">
                             Товч
@@ -381,12 +302,10 @@
                     </div>
                 </div>
 
-                <!-- Responsive League Table Card -->
                 <div class="fotmob-card rounded-2xl overflow-hidden shadow-lg">
                     <div id="standingsTableWrapper" class="w-full overflow-x-auto no-scrollbar"></div>
                 </div>
 
-                <!-- Table Column Legend -->
                 <div class="text-[11px] text-slate-400 px-1 flex flex-wrap gap-x-3 gap-y-1">
                     <span><strong class="text-slate-200 font-mono">ТГ</strong> — Тоглосон</span>
                     <span><strong class="text-emerald-400 font-mono">Х</strong> — Хожил</span>
@@ -396,7 +315,6 @@
                     <span><strong class="text-slate-200 font-mono">ГЗ</strong> — Гоолын зөрүү</span>
                 </div>
 
-                <!-- FIFA Tie-Breaker Rules Card -->
                 <div class="fotmob-card rounded-2xl p-4 text-xs text-slate-300 space-y-1.5">
                     <div class="font-display font-bold text-white flex items-center gap-2">
                         <i class="fa-solid fa-scale-balanced text-emerald-400"></i>
@@ -411,7 +329,6 @@
                 </div>
             </div>
 
-            <!-- INTEGRATED PRIZE POOL SECTION (Below League Table) -->
             <div class="pt-2 border-t border-white/[0.08] space-y-4">
                 <div>
                     <h3 class="text-base sm:text-lg font-display font-extrabold text-white flex items-center gap-2">
@@ -423,10 +340,7 @@
                     </p>
                 </div>
 
-                <!-- 3 Funding Summary Cards -->
                 <div id="prizeSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-
-                <!-- 2 Winner Breakdown Cards -->
                 <div id="prizeAwardsCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
         </section>
@@ -463,10 +377,8 @@
                 </p>
             </div>
 
-            <!-- 4 Team Cards -->
             <div id="teamsGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-            <!-- Searchable All-Players Roster Directory -->
             <div class="pt-4 border-t border-white/[0.08] space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
@@ -541,7 +453,6 @@
                 </div>
             </div>
 
-            <!-- Standard Login Form -->
             <form id="loginFormView" onsubmit="submitLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-display font-bold text-slate-300 mb-1.5">Username</label>
@@ -577,7 +488,6 @@
                 </div>
             </form>
 
-            <!-- Password Recovery Form -->
             <form id="recoveryFormView" onsubmit="submitPasswordRecovery(event)" class="hidden space-y-3.5">
                 <div>
                     <label class="block text-xs font-display font-bold text-slate-300 mb-1">Сэргээх эрх</label>
@@ -616,11 +526,10 @@
         </div>
     </div>
 
-    <!-- ================= ADMIN PANEL DRAWER / MODAL (WITH 1 MASTER SAVE BUTTON) ================= -->
+    <!-- ================= ADMIN PANEL DRAWER / MODAL ================= -->
     <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center sm:p-4 bg-black/85 backdrop-blur-md">
         <div class="bg-[#0f172a] w-full max-w-4xl h-full sm:h-[92vh] sm:rounded-3xl border border-white/[0.1] shadow-2xl flex flex-col overflow-hidden">
 
-            <!-- Admin Sticky Header -->
             <div class="px-4 sm:px-6 py-3.5 bg-[#131d31] border-b border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -646,19 +555,16 @@
                 </div>
             </div>
 
-            <!-- Concurrent Editor Presence Warning Banner -->
             <div id="adminLockBanner" class="hidden px-4 sm:px-6 py-2 bg-amber-500/15 border-b border-amber-500/30 text-amber-300 text-xs font-display font-bold flex items-center gap-2 shrink-0">
                 <i class="fa-solid fa-triangle-exclamation shrink-0"></i>
                 <span id="adminLockBannerText"></span>
             </div>
 
-            <!-- Admin Sub-Navigation Tabs -->
             <div id="adminSubTabs" class="px-3 sm:px-6 py-2 bg-[#0f172a] border-b border-white/[0.08] flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-display font-bold shrink-0"></div>
 
-            <!-- Scrollable Admin Workspace -->
             <div class="p-3.5 sm:p-6 overflow-y-auto custom-scrollbar flex-grow space-y-5">
 
-                <!-- ADMIN VIEW 1: ТОГЛОЛТ & ДЭС ДАРААЛСАН ГООЛ ХӨТЛӨХ (Both Admins) -->
+                <!-- ADMIN VIEW 1: ТОГЛОЛТ & ДЭС ДАРААЛСАН ГООЛ ХӨТЛӨХ -->
                 <div id="aview-match" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div>
@@ -671,11 +577,10 @@
                         </div>
                     </div>
 
-                    <!-- Dynamic Sequential Match & Goal Editor -->
                     <div id="admMatchEditorContainer" class="space-y-4"></div>
                 </div>
 
-                <!-- ADMIN VIEW 2: ТОЙРГИЙН ХУВААРЬ & КАЛЕНДАРЬ ЗАСАХ (Both Admins; Structural Add/Delete for Super Admin) -->
+                <!-- ADMIN VIEW 2: ТОЙРГИЙН ХУВААРЬ & КАЛЕНДАРЬ ЗАСАХ -->
                 <div id="aview-schedule" class="hidden space-y-4">
                     <div class="fotmob-card rounded-2xl p-3.5 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="flex items-start gap-2.5">
@@ -698,7 +603,6 @@
                         <div id="admTeamsEditGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                     </div>
 
-                    <!-- Add / Update Player in Draft -->
                     <div class="fotmob-card rounded-2xl p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <h4 id="admPlayerFormHeading" class="text-xs sm:text-sm font-display font-extrabold text-white">
@@ -765,7 +669,6 @@
 
                 <!-- ADMIN VIEW 5: ЭРХ, АРХИВ & УЛИРАЛ ТЭГЛЭХ (Super Admin Only) -->
                 <div id="aview-system" class="hidden space-y-5">
-                    <!-- Admin Passwords (Masked & Hashed) -->
                     <div class="fotmob-card rounded-2xl p-4 space-y-3.5">
                         <div>
                             <h4 class="text-xs font-display font-bold uppercase tracking-wider text-slate-400">
@@ -778,7 +681,6 @@
                         <div id="admUsersList" class="space-y-3"></div>
                     </div>
 
-                    <!-- Password Recovery Code Setup -->
                     <div class="fotmob-card rounded-2xl p-4 space-y-3">
                         <div>
                             <h4 class="text-xs font-display font-bold uppercase tracking-wider text-slate-400">
@@ -795,7 +697,6 @@
                         </div>
                     </div>
 
-                    <!-- Concurrent Edit Conflict Archive -->
                     <div class="fotmob-card rounded-2xl p-4 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <div>
@@ -813,7 +714,6 @@
                         <div id="admConflictArchiveList" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar"></div>
                     </div>
 
-                    <!-- Explicit Manual Reset Zone -->
                     <div class="rounded-2xl border border-rose-500/35 bg-rose-500/5 p-4 space-y-3">
                         <div class="flex items-start gap-3">
                             <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
@@ -840,7 +740,6 @@
 
             </div>
 
-            <!-- ================= ONE STICKY MASTER SAVE BAR ================= -->
             <div class="px-4 sm:px-6 py-3.5 bg-[#131d31] border-t border-white/[0.1] flex items-center justify-between gap-3 shrink-0">
                 <button type="button" onclick="requestCloseAdminModal()" class="px-4 py-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-white/[0.1] text-slate-300 font-display font-bold text-xs sm:text-sm transition-colors">
                     Болих
@@ -853,7 +752,7 @@
         </div>
     </div>
 
-    <!-- ================= CUSTOM CONFIRMATION MODAL (No window.confirm) ================= -->
+    <!-- ================= CUSTOM CONFIRMATION MODAL ================= -->
     <div id="confirmDialog" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="fotmob-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl">
             <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto text-xl">
@@ -872,7 +771,7 @@
         </div>
     </div>
 
-    <!-- ================= APPLICATION SCRIPT (FIREBASE V10 + STATE ENGINE) ================= -->
+    <!-- ================= APPLICATION SCRIPT ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
@@ -888,7 +787,6 @@
             setLogLevel
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // 1. FIREBASE CONFIGURATION (fc-suu-futsal)
         const firebaseConfig = {
             apiKey: "AIzaSyDvBFcIK0bvZYfe2qXRWoMbM9ULONj5_F8",
             authDomain: "fc-suu-futsal.firebaseapp.com",
@@ -911,7 +809,6 @@
         const AUX_DOC_IDS = new Set([AUTH_DOC_ID, ARCHIVE_DOC_ID, LOCK_DOC_ID]);
         const CLIENT_SESSION_ID = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
-        // 1b. CRYPTOGRAPHY (Salted SHA-256 — zero plaintext passwords in code or public DB)
         function sha256Pure(asciiStr) {
             const bytes = new TextEncoder().encode(asciiStr);
             const K = [
@@ -971,7 +868,6 @@
             return sha256Pure(payload);
         }
 
-        // 2. DEFAULT TEAMS, 32 PLAYERS (with department & job), HASHED AUTH, PRIZES, SETTINGS & SCHEDULE
         const DEFAULT_TEAMS = [
             { id: "t1", emoji: "⚫", name: "Ид Шид", captain: "Идэр, Шийлэг" },
             { id: "t2", emoji: "⚪", name: "White Wolves", captain: "Гомбодоо Гантулга" },
@@ -980,7 +876,6 @@
         ];
 
         const DEFAULT_PLAYERS = [
-            // t1: ⚫ Ид Шид (9)
             { id: "p1", teamId: "t1", number: "8", name: "Идэр", position: "Хамгаалагч", department: "", job: "", isCaptain: true, isLeft: false },
             { id: "p32", teamId: "t1", number: "-", name: "Шийлэг", position: "Хамгаалагч", department: "", job: "", isCaptain: true, isLeft: false },
             { id: "p2", teamId: "t1", number: "2", name: "Оюунбилэг Тэмүүлэн", position: "Хаалгач", department: "", job: "", isCaptain: false, isLeft: false },
@@ -991,7 +886,6 @@
             { id: "p7", teamId: "t1", number: "5", name: "Энхтайван Төрболд", position: "Хамгаалагч", department: "", job: "", isCaptain: false, isLeft: false },
             { id: "p8", teamId: "t1", number: "11", name: "Батсайхан Даваадорж", position: "Довтлогч", department: "", job: "", isCaptain: false, isLeft: false },
 
-            // t2: ⚪ White Wolves (8)
             { id: "p9", teamId: "t2", number: "10", name: "Гомбодоо Гантулга", position: "Довтлогч", department: "", job: "", isCaptain: true, isLeft: false },
             { id: "p10", teamId: "t2", number: "1", name: "Батбаяр Төгөлдөр", position: "Хаалгач", department: "", job: "", isCaptain: false, isLeft: false },
             { id: "p11", teamId: "t2", number: "7", name: "Болдбаатар Тэмүүжин", position: "Довтлогч", department: "", job: "", isCaptain: false, isLeft: false },
@@ -1001,7 +895,6 @@
             { id: "p15", teamId: "t2", number: "3", name: "Пүрэвдорж Отгонбаяр", position: "Хамгаалагч", department: "", job: "", isCaptain: false, isLeft: false },
             { id: "p16", teamId: "t2", number: "19", name: "Сүхбат Эрхэмбаяр", position: "Довтлогч", department: "", job: "", isCaptain: false, isLeft: false },
 
-            // t3: 🔵 CEO (8)
             { id: "p17", teamId: "t3", number: "10", name: "Эрдэнэжамц Мөнх-Ирээдүй", position: "Довтлогч", department: "", job: "", isCaptain: true, isLeft: false },
             { id: "p18", teamId: "t3", number: "1", name: "Ганболд Билгүүнтөгс", position: "Хаалгач", department: "", job: "", isCaptain: false, isLeft: false },
             { id: "p19", teamId: "t3", number: "8", name: "Бат-Эрдэнэ Чингүүн", position: "Хамгаалагч", department: "", job: "", isCaptain: false, isLeft: false },
@@ -1011,7 +904,6 @@
             { id: "p23", teamId: "t3", number: "6", name: "Лхагвасүрэн Төгсбилэг", position: "Хамгаалагч", department: "", job: "", isCaptain: false, isLeft: false },
             { id: "p24", teamId: "t3", number: "17", name: "Отгонбат Хангай", position: "Хамгаалагч", department: "", job: "", isCaptain: false, isLeft: false },
 
-            // t4: 🔴 Red Devils (7)
             { id: "p25", teamId: "t4", number: "7", name: "Баттулгаа Хаш-Эрдэнэ", position: "Довтлогч", department: "", job: "", isCaptain: true, isLeft: false },
             { id: "p26", teamId: "t4", number: "1", name: "Мөнх-Эрдэнэ Цэлмэг", position: "Хаалгач", department: "", job: "", isCaptain: false, isLeft: false },
             { id: "p27", teamId: "t4", number: "9", name: "Баярсайхан Тэмүүлэн", position: "Довтлогч", department: "", job: "", isCaptain: false, isLeft: false },
@@ -1047,7 +939,6 @@
             topScorerPrize: 100000
         };
 
-        // Updated to match the exact Dashboard contents in screenshots
         const DEFAULT_SETTINGS = {
             leagueTitle: "SUU FUTSAL LEAGUE",
             seasonBadge: "2026-2027",
@@ -1139,7 +1030,6 @@
             };
         }
 
-        // 3. DATA NORMALIZATION
         function toTimestampMs(val) {
             if (!val) return 0;
             if (typeof val === "number" && Number.isFinite(val)) return val;
@@ -1360,7 +1250,6 @@
             };
         }
 
-        // Auth Config State
         function normalizeAuthConfig(raw) {
             const accounts = Array.isArray(raw?.accounts) && raw.accounts.length > 0
                 ? raw.accounts.map((a, idx) => ({
@@ -1396,7 +1285,6 @@
             return normalizeAuthConfig(null);
         })();
 
-        // 4. RUNTIME VARIABLES
         let appState = (() => {
             try {
                 const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -1417,15 +1305,13 @@
             }
         })();
 
-        // UI View States
         let activeMainTab = "schedule";
-        let selectedRoundFilter = "ALL"; // "Бүх тойрог" is FIRST and active by default so finished & upcoming matches show immediately
+        let selectedRoundFilter = "ALL";
         let selectedTeamScheduleFilter = null;
         let isAttendanceOpen = false;
         let expandedMatchIds = new Set();
         let activeTableMode = "compact";
 
-        // Admin Draft States
         let adminDraft = null;
         let draftBaseSnapshot = null;
         let draftBaseRevision = 0;
@@ -1442,7 +1328,6 @@
             }
         })();
 
-        // Firestore References
         let db = null;
         let activeDocId = "main";
         let unsubscribeSnapshot = null;
@@ -1451,7 +1336,7 @@
         let editorLockInterval = null;
         let localSelfSavedRevision = 0;
 
-        // 5. THEME TOGGLE (DAY MODE / NIGHT MODE)
+        // ================= THEME TOGGLE =================
         function syncThemeButton() {
             const isLight = document.documentElement.classList.contains("light");
             const btn = document.getElementById("themeToggleBtn");
@@ -1483,7 +1368,7 @@
             syncThemeButton();
         }
 
-        // 6. UTILITY FUNCTIONS
+        // ================= UTILITIES =================
         function esc(str) {
             return String(str ?? "")
                 .replace(/&/g, "&amp;")
@@ -1492,21 +1377,16 @@
                 .replace(/"/g, "&quot;");
         }
 
-        // Formats "Бат Галбадрах" -> "Б. Галбадрах", single-word "Идэр" -> "Идэр"
         function formatPlayerShortName(fullName) {
             const raw = String(fullName || "").trim().replace(/\s+/g, " ");
             if (!raw) return "";
             const compactMatch = raw.match(/^([А-ЯӨҮA-Z])\.([А-ЯӨҮа-яөүA-Za-z-]+)$/);
-            if (compactMatch) {
-                return `${compactMatch[1]}. ${compactMatch[2]}`;
-            }
+            if (compactMatch) return `${compactMatch[1]}. ${compactMatch[2]}`;
             const parts = raw.split(" ");
             if (parts.length === 1) return raw;
             const first = parts[0];
             const rest = parts.slice(1).join(" ");
-            if (first.endsWith(".") && first.length <= 3) {
-                return `${first} ${rest}`;
-            }
+            if (first.endsWith(".") && first.length <= 3) return `${first} ${rest}`;
             return `${first.charAt(0).toUpperCase()}. ${rest}`;
         }
 
@@ -1534,9 +1414,7 @@
             const team = source.teams.find(t => t.id === teamId);
             if (!team) return;
             const caps = source.players.filter(p => p.teamId === teamId && p.isCaptain && !p.isLeft).map(p => p.name);
-            if (caps.length > 0) {
-                team.captain = caps.join(", ");
-            }
+            if (caps.length > 0) team.captain = caps.join(", ");
         }
 
         function stripMetaForCompare(stateObj) {
@@ -1648,7 +1526,7 @@
             }
         }
 
-        // 7. FIREBASE FIRESTORE CONNECTION, AUTH CONFIG, LOCK & CONFLICT-SAFE MASTER SAVE
+        // ================= FIREBASE FIRESTORE SYNC =================
         async function saveAuthConfigToCloud(nextAuth) {
             authConfig = normalizeAuthConfig(nextAuth);
             authConfig.updatedAt = Date.now();
@@ -2008,7 +1886,7 @@
             }
         }
 
-        // 8. HEADER & NAVIGATION RENDERING
+        // ================= HEADER & NAVIGATION =================
         function renderHeaderAuth() {
             const box = document.getElementById("headerAuthControls");
             if (!box) return;
@@ -2071,7 +1949,7 @@
             });
         }
 
-        // 9. TAB 1: SCHEDULE TAB ("Бүх тойрог" FIRST, Finished Results Visible, Postponed/Makeup Badges)
+        // ================= TAB 1: SCHEDULE =================
         function toggleAttendanceDrawer(forceState) {
             isAttendanceOpen = typeof forceState === "boolean" ? forceState : !isAttendanceOpen;
             renderScheduleTab();
@@ -2100,11 +1978,8 @@
         }
 
         function toggleMatchExpand(matchId) {
-            if (expandedMatchIds.has(matchId)) {
-                expandedMatchIds.delete(matchId);
-            } else {
-                expandedMatchIds.add(matchId);
-            }
+            if (expandedMatchIds.has(matchId)) expandedMatchIds.delete(matchId);
+            else expandedMatchIds.add(matchId);
             renderScheduleTab();
         }
 
@@ -2154,7 +2029,7 @@
                 }).join("");
             }
 
-            // "Бүх тойрог" is placed FIRST in front of all round pills!
+            // "Бүх тойрог" FIRST in front of all rounds
             const pillOptions = [
                 { key: "ALL", text: "Бүх тойрог", isFinished: false },
                 ...appState.rounds.map(r => {
@@ -2226,7 +2101,6 @@
 
                 return `
                     <div class="fotmob-card rounded-2xl overflow-hidden shadow-lg">
-                        <!-- Round Card Header -->
                         <div class="px-3.5 sm:px-5 py-3 bg-[#0f172a] border-b border-white/[0.08] space-y-2">
                             <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -2247,7 +2121,6 @@
                             </div>
                         </div>
 
-                        <!-- Match Rows -->
                         <div class="divide-y divide-white/[0.06]">
                             ${matchRowsHtml}
                         </div>
@@ -2326,7 +2199,6 @@
                 `;
             }
 
-            // Compact inline meta/scorers visible even when collapsed
             let compactSubRow = "";
             if (m.status === "finished" || m.status === "live") {
                 compactSubRow = buildGoalScorersCompactSummary(m);
@@ -2339,7 +2211,6 @@
                 }
             }
 
-            // Build Expanded Details Panel
             let detailsHtml = "";
             if (isExpanded) {
                 const statusPill = m.status === "live"
@@ -2360,8 +2231,7 @@
                        </button>`
                     : "";
 
-                let runHome = 0;
-                let runAway = 0;
+                let runHome = 0, runAway = 0;
                 const goalsSequenceHtml = (m.goals || []).map((g, idx) => {
                     if (g.creditedTeamId === m.homeTeamId) runHome++;
                     else runAway++;
@@ -2457,7 +2327,6 @@
                     <div onclick="toggleMatchExpand('${m.id}')" class="cursor-pointer px-3 sm:px-5 py-3.5 hover:bg-white/[0.03] transition-colors">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex-1 grid grid-cols-11 items-center gap-1.5 sm:gap-3">
-                                <!-- Home Team -->
                                 <div class="col-span-4 flex items-center justify-end gap-1.5 sm:gap-2 text-right min-w-0">
                                     <span class="font-display font-bold text-[12px] sm:text-sm text-slate-100 leading-tight truncate">
                                         ${esc(home.name)}
@@ -2465,12 +2334,10 @@
                                     <span class="text-base sm:text-lg leading-none shrink-0">${home.emoji}</span>
                                 </div>
 
-                                <!-- Time or Score Pill -->
                                 <div class="col-span-3 flex items-center justify-center">
                                     ${centerBadge}
                                 </div>
 
-                                <!-- Away Team -->
                                 <div class="col-span-4 flex items-center justify-start gap-1.5 sm:gap-2 text-left min-w-0">
                                     <span class="text-base sm:text-lg leading-none shrink-0">${away.emoji}</span>
                                     <span class="font-display font-bold text-[12px] sm:text-sm text-slate-100 leading-tight truncate">
@@ -2490,22 +2357,14 @@
             `;
         }
 
-        // 10. TAB 2: COMPACT MOBILE LEAGUE TABLE (3 MODES) + INTEGRATED PRIZE POOL
+        // ================= TAB 2: STANDINGS + PRIZE POOL =================
         function calculateStandings() {
             const map = {};
             appState.teams.forEach(t => {
                 map[t.id] = {
                     team: t,
-                    played: 0,
-                    wins: 0,
-                    draws: 0,
-                    losses: 0,
-                    gf: 0,
-                    ga: 0,
-                    gd: 0,
-                    pts: 0,
-                    fairPlay: 0,
-                    form: []
+                    played: 0, wins: 0, draws: 0, losses: 0,
+                    gf: 0, ga: 0, gd: 0, pts: 0, fairPlay: 0, form: []
                 };
             });
 
@@ -2522,12 +2381,9 @@
                 const hs = Number(m.homeScore || 0);
                 const as = Number(m.awayScore || 0);
 
-                h.played++;
-                a.played++;
-                h.gf += hs;
-                h.ga += as;
-                a.gf += as;
-                a.ga += hs;
+                h.played++; a.played++;
+                h.gf += hs; h.ga += as;
+                a.gf += as; a.ga += hs;
 
                 if (hs > as) {
                     h.wins++; h.pts += 3; h.form.push("W");
@@ -2547,9 +2403,7 @@
                 });
             });
 
-            Object.values(map).forEach(row => {
-                row.gd = row.gf - row.ga;
-            });
+            Object.values(map).forEach(row => { row.gd = row.gf - row.ga; });
 
             const rows = Object.values(map);
             function computeH2H(tiedIds) {
@@ -2794,7 +2648,7 @@
             `;
         }
 
-        // 11. TAB 3: TOP SCORERS (Strictly Excludes Own Goals, Abbreviated Surnames)
+        // ================= TAB 3: TOP SCORERS =================
         function getScorerCounts() {
             const counts = {};
             appState.matches.forEach(m => {
@@ -2893,7 +2747,7 @@
             `;
         }
 
-        // 12. TAB 4: TEAMS & PLAYERS (Number, Position, Department, Job Title + Short Surname)
+        // ================= TAB 4: TEAMS & PLAYERS =================
         function getPositionPill(pos) {
             if (pos === "Хаалгач") {
                 return `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Хаалгач</span>`;
@@ -2923,7 +2777,6 @@
                 return `
                     <div class="fotmob-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
                         <div class="space-y-3.5">
-                            <!-- Card Header -->
                             <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/[0.08]">
                                 <div class="flex items-center gap-3">
                                     <span class="text-2xl sm:text-3xl leading-none">${t.emoji}</span>
@@ -2937,7 +2790,6 @@
                                 </span>
                             </div>
 
-                            <!-- Squad List -->
                             <div class="space-y-1.5">
                                 ${orderedSquad.map(p => {
                                     const gCount = scorerCounts[String(p.id)] || 0;
@@ -2964,7 +2816,6 @@
                             </div>
                         </div>
 
-                        <!-- Card Footer -->
                         <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2 text-xs">
                             <span class="text-slate-400">Өнжих: <strong class="text-amber-400 font-display">${esc(byeRounds || "-")}</strong></span>
                             <button type="button" onclick="filterScheduleByTeam('${t.id}')" class="font-display font-bold text-emerald-400 hover:text-emerald-300">
@@ -3021,7 +2872,7 @@
             }).join("");
         }
 
-        // 13. AUTHENTICATION, RECOVERY & ADMIN PANEL
+        // ================= AUTHENTICATION & ADMIN MODAL =================
         function switchLoginModalView(mode) {
             const loginForm = document.getElementById("loginFormView");
             const recForm = document.getElementById("recoveryFormView");
@@ -3337,7 +3188,7 @@
             }
         }
 
-        // 14. ADMIN VIEW 1: SEQUENTIAL GOAL TRACKER, POSTPONE & MAKEUP RESCHEDULE
+        // ================= ADMIN VIEW 1: MATCH & SEQUENTIAL GOAL EDITOR =================
         function populateAdminMatchSelectors(preferredMatchId = null) {
             if (!adminDraft) return;
             const rSel = document.getElementById("admRoundFilter");
@@ -3488,7 +3339,6 @@
             const hasInactiveClearWarning = (m.status === "upcoming" || m.status === "postponed") && ((m.goals && m.goals.length > 0) || (m.cards && m.cards.length > 0));
 
             container.innerHTML = `
-                <!-- Match Scoreboard & Status / Matchup Controls -->
                 <div class="fotmob-card rounded-2xl p-4 space-y-4">
                     <div class="grid grid-cols-7 items-center gap-2 text-center">
                         <div class="col-span-3 space-y-1">
@@ -3559,9 +3409,752 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-[10px] font-display font-bold uppercase text-slate-400 mb-1">Нөхөн тоглох огноо (Сонгох)</label>
-                                <input type="date" value="${esc(m.makeupDateISO || "")}" onchange="updateDraftMatchMakeupDate(this.value)" class="w-full bg-[#0f172a] border border-white/[0.1] rounded-xl px-2.5 py-2 font-mono text-white">
+                                <label class="block text-[10px] font-display font-bold uppercase text-slate-400 mb-1">Нөхөн тоглох огноо</label>
+                                <div class="flex items-center gap-1">
+                                    <input type="date" value="${esc(m.makeupDateISO || "")}" onchange="updateDraftMatchMakeupDate(this.value)" class="flex-1 bg-[#0f172a] border border-white/[0.1] rounded-xl px-2.5 py-2 font-mono text-white">
+                                    ${m.makeupDateISO ? `<button type="button" onclick="updateDraftMatchMakeupDate('')" class="px-2 py-2 rounded-xl bg-[#0f172a] border border-white/[0.1] text-rose-400 hover:bg-rose-500/15" title="Огноо цэвэрлэх">✕</button>` : ""}
+                                </div>
                             </div>
                             <div>
                                 <label class="block text-[10px] font-display font-bold uppercase text-slate-400 mb-1">Шалтгаан / Тайлбар</label>
-                                <input type="text"
+                                <input type="text" value="${esc(m.postponedNote || "")}" oninput="updateDraftMatchField('postponedNote', this.value, false)" placeholder="Ж: Заал хаагдсан тул..." class="w-full bg-[#0f172a] border border-white/[0.1] rounded-xl px-2.5 py-2 text-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sequential Goal Builder -->
+                <div class="fotmob-card rounded-2xl p-4 space-y-3.5">
+                    <div>
+                        <h4 class="text-xs sm:text-sm font-display font-extrabold text-white">
+                            ⚽ Гоол оруулсан дарааллаар хөтлөх
+                        </h4>
+                        <p class="text-[11px] text-slate-400">
+                            Цагийн баримжаа шаардлагагүй — гоол орсон дарааллаар нэмэхэд тооны харьцаа болон анализ автоматаар үүснэ.
+                        </p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <span class="block text-[11px] font-display font-bold text-slate-300">1. Гоол авсан баг (Оноо нэмэгдэх баг):</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setGoalBuilderTeam('${home.id}')" class="py-2.5 px-3 rounded-xl font-display font-bold text-xs border transition-all flex items-center justify-center gap-2 ${
+                                goalBuilderTeamId === home.id
+                                    ? "bg-emerald-600/20 border-emerald-500 text-emerald-300"
+                                    : "bg-[#0f172a] border-white/[0.08] text-slate-300 hover:border-white/20"
+                            }">
+                                <span>${home.emoji}</span>
+                                <span class="truncate">${esc(home.name)}</span>
+                            </button>
+                            <button type="button" onclick="setGoalBuilderTeam('${away.id}')" class="py-2.5 px-3 rounded-xl font-display font-bold text-xs border transition-all flex items-center justify-center gap-2 ${
+                                goalBuilderTeamId === away.id
+                                    ? "bg-emerald-600/20 border-emerald-500 text-emerald-300"
+                                    : "bg-[#0f172a] border-white/[0.08] text-slate-300 hover:border-white/20"
+                            }">
+                                <span>${away.emoji}</span>
+                                <span class="truncate">${esc(away.name)}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0f172a] border border-white/[0.07] text-xs cursor-pointer select-none">
+                        <input type="checkbox" ${goalBuilderOwnGoal ? "checked" : ""} onchange="setGoalBuilderOwnGoal(this.checked)" class="rounded accent-rose-500">
+                        <span class="text-slate-200 font-medium">
+                            Авто гоол <span class="text-rose-400 text-[11px]">(Эсрэг багийн тоглогч өөрийн хаалганд — мэргэн буучид тооцохгүй)</span>
+                        </span>
+                    </label>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <select id="goalBuilderPlayerSelect" class="flex-1 bg-[#0f172a] border border-white/[0.1] rounded-xl px-3 py-2.5 text-xs font-semibold text-white">
+                            <option value="" selected>-- Тоглогч сонгох --</option>
+                            ${poolPlayers.map(p => `
+                                <option value="${p.id}">
+                                    ${poolTeam.emoji} #${esc(p.number)} ${esc(formatPlayerShortName(p.name))} ${goalBuilderOwnGoal ? "(Авто гоол — мэргэн буучид тооцохгүй)" : ""}
+                                </option>
+                            `).join("")}
+                        </select>
+                        <button type="button" onclick="appendSequentialGoal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs whitespace-nowrap shadow">
+                            + Дараалалд нэмэх
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-white/[0.07]">
+                        ${(m.goals || []).length === 0
+                            ? `<div class="py-4 text-center text-xs text-slate-500 border border-dashed border-white/[0.08] rounded-xl">Одоогоор гоол нэмээгүй байна (0 : 0)</div>`
+                            : orderedGoalsHtml
+                        }
+                    </div>
+                </div>
+
+                <!-- Fair Play Cards Section -->
+                <div class="fotmob-card rounded-2xl p-4 space-y-3">
+                    <div class="text-xs font-display font-extrabold text-white">🟨🟥 Шар / Улаан карт бүртгэх</div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="cardBuilderPlayerSelect" class="flex-1 bg-[#0f172a] border border-white/[0.1] rounded-xl px-3 py-2 text-xs text-white">
+                            <option value="" selected>-- Тоглогч сонгох --</option>
+                            ${allMatchPlayers.map(p => {
+                                const t = getTeamById(p.teamId, adminDraft);
+                                return `<option value="${p.id}">${t.emoji} #${esc(p.number)} ${esc(formatPlayerShortName(p.name))}</option>`;
+                            }).join("")}
+                        </select>
+                        <select id="cardBuilderTypeSelect" class="bg-[#0f172a] border border-white/[0.1] rounded-xl px-3 py-2 text-xs font-bold text-white">
+                            <option value="yellow">🟨 Шар карт</option>
+                            <option value="red">🟥 Улаан карт</option>
+                        </select>
+                        <button type="button" onclick="appendMatchCard()" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-white/[0.1] text-amber-400 font-display font-bold text-xs whitespace-nowrap">
+                            + Карт нэмэх
+                        </button>
+                    </div>
+
+                    ${(m.cards || []).length > 0 ? `
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            ${m.cards.map((c, idx) => {
+                                const t = getTeamById(c.teamId, adminDraft);
+                                const p = getPlayerById(c.playerId, adminDraft);
+                                return `
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0f172a] border border-white/[0.08] text-xs">
+                                        <span>${c.type === "red" ? "🟥" : "🟨"}</span>
+                                        <span>${t.emoji} ${p ? `#${esc(p.number)} ${esc(formatPlayerShortName(p.name))}` : "Тоглогч"}</span>
+                                        <button type="button" onclick="deleteMatchCard(${idx})" class="text-rose-400 hover:text-rose-300 ml-1">✕</button>
+                                    </span>
+                                `;
+                            }).join("")}
+                        </div>
+                    ` : ""}
+                </div>
+            `;
+        }
+
+        function setGoalBuilderTeam(teamId) {
+            goalBuilderTeamId = teamId;
+            renderAdminMatchEditor();
+        }
+
+        function setGoalBuilderOwnGoal(checked) {
+            goalBuilderOwnGoal = Boolean(checked);
+            renderAdminMatchEditor();
+        }
+
+        function applySafeTeamSwapOrReplace(m, field, newTeamId) {
+            const otherField = field === "homeTeamId" ? "awayTeamId" : "homeTeamId";
+            const oldTeamId = m[field];
+            const otherTeamId = m[otherField];
+
+            if (newTeamId === oldTeamId) return true;
+
+            if (newTeamId === otherTeamId) {
+                m[field] = newTeamId;
+                m[otherField] = oldTeamId;
+                recalcDraftMatchScore(m);
+                showToast("Багуудын байрыг солилцлоо (давхцлаас сэргийлэв)", "warning");
+                return true;
+            }
+
+            const hasGoalsForOld = (m.goals || []).some(g => g.creditedTeamId === oldTeamId);
+            const hasCardsForOld = (m.cards || []).some(c => c.teamId === oldTeamId);
+            const hasOwnGoalsForOld = (m.goals || []).some(g => {
+                if (!g.isOwnGoal) return false;
+                const p = getPlayerById(g.playerId, adminDraft);
+                return p && p.teamId === oldTeamId;
+            });
+
+            if (hasGoalsForOld || hasCardsForOld || hasOwnGoalsForOld) {
+                showToast("Энэ багийн гоол эсвэл карт бүртгэгдсэн тул эхлээд тэдгээрийг устгана уу!", "error");
+                return false;
+            }
+
+            m[field] = newTeamId;
+            recalcDraftMatchScore(m);
+            return true;
+        }
+
+        function updateDraftMatchField(field, value, shouldReRender = true) {
+            const m = getDraftMatch();
+            if (!m) return;
+
+            if (field === "homeTeamId" || field === "awayTeamId") {
+                const ok = applySafeTeamSwapOrReplace(m, field, value);
+                if (!ok) {
+                    renderAdminMatchEditor();
+                    return;
+                }
+            } else {
+                m[field] = value;
+                if (field === "status") {
+                    recalcDraftMatchScore(m);
+                }
+            }
+
+            markDraftDirty(true);
+            if (shouldReRender) {
+                populateAdminMatchesList(m.id);
+                renderAdminScheduleEditor();
+            }
+        }
+
+        function updateDraftMatchRound(newRoundVal) {
+            const m = getDraftMatch();
+            if (!m) return;
+            const targetRound = Number(newRoundVal);
+            if (!Number.isFinite(targetRound) || targetRound === Number(m.round)) return;
+            m.round = targetRound;
+            m.isMakeup = true;
+            if (m.status === "postponed") m.status = "upcoming";
+            markDraftDirty(true);
+            populateAdminMatchSelectors(m.id);
+            renderAdminScheduleEditor();
+            showToast(`🔄 Тоглолт ${targetRound}-р тойрог руу шилжлээ (Нөхөн тоглолт)`, "success");
+        }
+
+        function updateDraftMatchMakeupDate(isoVal) {
+            const m = getDraftMatch();
+            if (!m) return;
+            m.makeupDateISO = String(isoVal || "");
+            m.makeupDateLabel = isoVal ? formatISOToMongolianDate(isoVal) : "";
+            if (isoVal) m.isMakeup = true;
+            markDraftDirty(true);
+            renderAdminMatchEditor();
+            renderAdminScheduleEditor();
+        }
+
+        function appendSequentialGoal() {
+            const m = getDraftMatch();
+            const playerId = document.getElementById("goalBuilderPlayerSelect")?.value;
+            if (!m) return;
+            if (!playerId) {
+                showToast("Гоол оруулсан тоглогчийг сонгоно уу!", "error");
+                return;
+            }
+
+            if (m.status === "upcoming" || m.status === "postponed") {
+                m.status = "live";
+            }
+
+            m.goals.push({
+                id: `goal_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                creditedTeamId: goalBuilderTeamId,
+                playerId,
+                isOwnGoal: goalBuilderOwnGoal
+            });
+
+            goalBuilderOwnGoal = false;
+            recalcDraftMatchScore(m);
+            markDraftDirty(true);
+            populateAdminMatchesList(m.id);
+        }
+
+        function moveSequentialGoal(idx, delta) {
+            const m = getDraftMatch();
+            if (!m || !m.goals[idx]) return;
+            const targetIdx = idx + delta;
+            if (targetIdx < 0 || targetIdx >= m.goals.length) return;
+
+            const temp = m.goals[idx];
+            m.goals[idx] = m.goals[targetIdx];
+            m.goals[targetIdx] = temp;
+
+            recalcDraftMatchScore(m);
+            markDraftDirty(true);
+            renderAdminMatchEditor();
+        }
+
+        function deleteSequentialGoal(idx) {
+            const m = getDraftMatch();
+            if (!m) return;
+            m.goals.splice(idx, 1);
+            recalcDraftMatchScore(m);
+            markDraftDirty(true);
+            populateAdminMatchesList(m.id);
+        }
+
+        function appendMatchCard() {
+            const m = getDraftMatch();
+            const playerId = document.getElementById("cardBuilderPlayerSelect")?.value;
+            const cardType = document.getElementById("cardBuilderTypeSelect")?.value || "yellow";
+            if (!m) return;
+            if (!playerId) {
+                showToast("Карт авсан тоглогчийг сонгоно уу!", "error");
+                return;
+            }
+
+            const p = getPlayerById(playerId, adminDraft);
+            if (m.status === "upcoming" || m.status === "postponed") {
+                m.status = "live";
+            }
+
+            m.cards.push({
+                id: `card_${Date.now()}`,
+                teamId: p ? p.teamId : m.homeTeamId,
+                playerId,
+                type: cardType === "red" ? "red" : "yellow"
+            });
+
+            markDraftDirty(true);
+            renderAdminMatchEditor();
+        }
+
+        function deleteMatchCard(idx) {
+            const m = getDraftMatch();
+            if (!m) return;
+            m.cards.splice(idx, 1);
+            markDraftDirty(true);
+            renderAdminMatchEditor();
+        }
+
+        // ================= ADMIN VIEW 2: SCHEDULE & CALENDAR EDITOR =================
+        function renderAdminScheduleEditor() {
+            const container = document.getElementById("admScheduleList");
+            if (!container || !adminDraft) return;
+            const isSuper = currentUser?.role === "superadmin";
+
+            const teamOpts = (selId) => adminDraft.teams.map(t =>
+                `<option value="${t.id}" ${t.id === selId ? "selected" : ""}>${t.emoji} ${esc(t.name)}</option>`
+            ).join("");
+
+            if (adminDraft.rounds.length === 0) {
+                container.innerHTML = `<div class="fotmob-card rounded-2xl p-6 text-center text-xs text-slate-400">Тойрог алга байна. Дээрх "+ Шинэ тойрог нэмэх" товчоор нэмнэ үү.</div>`;
+                return;
+            }
+
+            container.innerHTML = adminDraft.rounds.map((r, rIdx) => {
+                const rMatches = adminDraft.matches
+                    .filter(m => Number(m.round) === Number(r.round))
+                    .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+
+                return `
+                    <div class="fotmob-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-extrabold text-xs sm:text-sm text-emerald-400">${esc(r.title || `${r.round}-р тойрог`)}</span>
+                                ${isSuper ? `
+                                    <button type="button" onclick="deleteDraftRound(${rIdx})" class="px-2 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-[11px] font-display font-bold" title="Тойрог устгах">
+                                        Устгах
+                                    </button>
+                                ` : ""}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="date" value="${esc(r.dateISO || "")}" onchange="updateDraftRoundDateISO(${rIdx}, this.value)" title="Календараас өдөр сонгох" class="bg-[#0f172a] border border-white/[0.1] rounded-xl px-2.5 py-1.5 text-xs font-mono text-emerald-300">
+                                <input type="text" value="${esc(r.dateLabel)}" oninput="updateDraftRoundDate(${rIdx}, this.value)" placeholder="Огнооны шошго" class="bg-[#0f172a] border border-white/[0.1] rounded-xl px-3 py-1.5 text-xs font-semibold text-white w-40">
+                                <div class="flex items-center gap-1.5 text-xs">
+                                    <span class="text-slate-400">Өнжих:</span>
+                                    <select onchange="updateDraftRoundBye(${rIdx}, this.value)" class="bg-[#0f172a] border border-white/[0.1] rounded-xl px-2.5 py-1.5 text-xs font-display font-bold text-amber-400">
+                                        <option value="NONE" ${!r.resting ? "selected" : ""}>Байхгүй (Бүгд)</option>
+                                        ${teamOpts(r.resting)}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            ${rMatches.map(m => {
+                                const restingConflict = r.resting && (m.homeTeamId === r.resting || m.awayTeamId === r.resting);
+                                const scoreTag = m.status === "live"
+                                    ? `LIVE ${m.homeScore}:${m.awayScore}`
+                                    : m.status === "finished"
+                                        ? `FT ${m.homeScore}:${m.awayScore}`
+                                        : m.status === "postponed"
+                                            ? "Хойшилсон"
+                                            : (m.isMakeup ? "Нөхөн" : "Оноо");
+                                return `
+                                    <div class="space-y-1">
+                                        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 p-2.5 rounded-xl bg-[#0f172a] border ${restingConflict ? "border-amber-500/45" : "border-white/[0.06]"} text-xs">
+                                            <select onchange="updateScheduleMatch('${m.id}', 'homeTeamId', this.value)" class="sm:col-span-4 bg-[#131d31] border border-white/[0.08] rounded-lg px-2.5 py-1.5 font-display font-bold text-white">
+                                                ${teamOpts(m.homeTeamId)}
+                                            </select>
+                                            <input type="time" value="${esc(m.time)}" oninput="updateScheduleMatch('${m.id}', 'time', this.value)" class="sm:col-span-2 bg-[#131d31] border border-white/[0.08] rounded-lg px-2 py-1.5 font-mono font-bold text-center text-emerald-400">
+                                            <select onchange="updateScheduleMatch('${m.id}', 'awayTeamId', this.value)" class="sm:col-span-4 bg-[#131d31] border border-white/[0.08] rounded-lg px-2.5 py-1.5 font-display font-bold text-white">
+                                                ${teamOpts(m.awayTeamId)}
+                                            </select>
+                                            <div class="sm:col-span-2 flex items-center justify-end gap-1">
+                                                <button type="button" onclick="jumpToMatchScoring('${m.id}')" class="px-2 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-display font-bold whitespace-nowrap">
+                                                    ⚽ ${scoreTag}
+                                                </button>
+                                                ${isSuper ? `
+                                                    <button type="button" onclick="deleteDraftMatch('${m.id}')" class="w-7 h-7 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 flex items-center justify-center shrink-0" title="Тоглолт устгах">
+                                                        ✕
+                                                    </button>
+                                                ` : ""}
+                                            </div>
+                                        </div>
+                                        ${restingConflict ? `<div class="text-[11px] text-amber-400 px-1">⚠️ Анхаар: Энэ тойрогт өнжихөөр тэмдэглэгдсэн баг тоглолтод орсон байна.</div>` : ""}
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+
+                        ${isSuper ? `
+                            <div class="pt-1">
+                                <button type="button" onclick="addDraftMatch(${rIdx})" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-white/[0.1] text-emerald-400 text-xs font-display font-bold">
+                                    + Энэ тойрогт тоглолт нэмэх
+                                </button>
+                            </div>
+                        ` : ""}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateDraftRoundDateISO(roundIndex, isoVal) {
+            if (!adminDraft?.rounds[roundIndex]) return;
+            adminDraft.rounds[roundIndex].dateISO = isoVal;
+            const formatted = formatISOToMongolianDate(isoVal);
+            if (formatted) adminDraft.rounds[roundIndex].dateLabel = formatted;
+            markDraftDirty(true);
+            renderAdminScheduleEditor();
+            populateAdminMatchSelectors();
+        }
+
+        function updateDraftRoundDate(roundIndex, val) {
+            if (!adminDraft?.rounds[roundIndex]) return;
+            adminDraft.rounds[roundIndex].dateLabel = val;
+            markDraftDirty(true);
+        }
+
+        function updateDraftRoundBye(roundIndex, byeTeamId) {
+            if (!adminDraft?.rounds[roundIndex]) return;
+            const resting = byeTeamId === "NONE" ? "" : byeTeamId;
+            adminDraft.rounds[roundIndex].resting = resting;
+            adminDraft.rounds[roundIndex].attending = resting
+                ? adminDraft.teams.map(t => t.id).filter(id => id !== resting)
+                : adminDraft.teams.map(t => t.id);
+            markDraftDirty(true);
+            renderAdminScheduleEditor();
+        }
+
+        function updateScheduleMatch(matchId, field, val) {
+            if (!adminDraft) return;
+            const m = adminDraft.matches.find(x => x.id === matchId);
+            if (!m) return;
+
+            if (field === "homeTeamId" || field === "awayTeamId") {
+                const ok = applySafeTeamSwapOrReplace(m, field, val);
+                if (!ok) {
+                    renderAdminScheduleEditor();
+                    return;
+                }
+            } else {
+                m[field] = val;
+            }
+
+            markDraftDirty(true);
+            renderAdminScheduleEditor();
+            populateAdminMatchSelectors(m.id);
+        }
+
+        function addDraftRound() {
+            if (currentUser?.role !== "superadmin" || !adminDraft) return;
+            const maxRound = adminDraft.rounds.reduce((max, r) => Math.max(max, Number(r.round || 0)), 0);
+            const nextNum = maxRound + 1;
+
+            const lastRound = adminDraft.rounds[adminDraft.rounds.length - 1];
+            let nextISO = "";
+            if (lastRound?.dateISO) {
+                const [y, mo, d] = lastRound.dateISO.split("-").map(Number);
+                const dt = new Date(y, mo - 1, d + 7);
+                if (!Number.isNaN(dt.getTime())) {
+                    nextISO = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+                }
+            }
+            const nextLabel = nextISO ? formatISOToMongolianDate(nextISO) : `${nextNum}-р тойрог`;
+
+            adminDraft.rounds.push({
+                round: nextNum,
+                title: `${nextNum}-р тойрог`,
+                dateISO: nextISO,
+                dateLabel: nextLabel,
+                attending: adminDraft.teams.map(t => t.id),
+                resting: ""
+            });
+            markDraftDirty(true);
+            renderAdminScheduleEditor();
+            populateAdminMatchSelectors();
+            showToast(`✅ ${nextNum}-р тойрог нэмэгдлээ`, "success");
+        }
+
+        function deleteDraftRound(roundIndex) {
+            if (currentUser?.role !== "superadmin" || !adminDraft?.rounds[roundIndex]) return;
+            const r = adminDraft.rounds[roundIndex];
+            const roundMatches = adminDraft.matches.filter(m => Number(m.round) === Number(r.round));
+            askConfirmation(
+                `${r.round}-р тойргийг устгах уу?`,
+                `Энэ тойрог болон дотор нь байгаа ${roundMatches.length} тоглолт устгагдана.`,
+                "Устгах",
+                () => {
+                    adminDraft.rounds.splice(roundIndex, 1);
+                    adminDraft.matches = adminDraft.matches.filter(m => Number(m.round) !== Number(r.round));
+                    markDraftDirty(true);
+                    renderAdminScheduleEditor();
+                    populateAdminMatchSelectors();
+                }
+            );
+        }
+
+        function addDraftMatch(roundIndex) {
+            if (currentUser?.role !== "superadmin" || !adminDraft?.rounds[roundIndex]) return;
+            const r = adminDraft.rounds[roundIndex];
+            const pool = r.attending && r.attending.length >= 2 ? r.attending : adminDraft.teams.map(t => t.id);
+            const homeId = pool[0] || "t1";
+            const awayId = pool[1] || "t2";
+
+            const newId = `r${r.round}_m_${Date.now()}`;
+            adminDraft.matches.push({
+                id: newId,
+                round: r.round,
+                homeTeamId: homeId,
+                awayTeamId: awayId,
+                time: "18:00",
+                status: "upcoming",
+                isMakeup: false,
+                makeupDateISO: "",
+                makeupDateLabel: "",
+                postponedNote: "",
+                homeScore: 0,
+                awayScore: 0,
+                goals: [],
+                cards: []
+            });
+            markDraftDirty(true);
+            renderAdminScheduleEditor();
+            populateAdminMatchSelectors(newId);
+        }
+
+        function deleteDraftMatch(matchId) {
+            if (currentUser?.role !== "superadmin" || !adminDraft) return;
+            const m = adminDraft.matches.find(x => x.id === matchId);
+            if (!m) return;
+            const hasEvents = (m.goals && m.goals.length > 0) || (m.cards && m.cards.length > 0);
+            const doRemove = () => {
+                adminDraft.matches = adminDraft.matches.filter(x => x.id !== matchId);
+                markDraftDirty(true);
+                renderAdminScheduleEditor();
+                populateAdminMatchSelectors();
+            };
+            if (hasEvents) {
+                askConfirmation("Тоглолт устгах уу?", "Энэ тоглолтод бүртгэгдсэн гоол болон картууд хамт устгагдана.", "Устгах", doRemove);
+            } else {
+                doRemove();
+            }
+        }
+
+        function jumpToMatchScoring(matchId) {
+            switchAdminSubTab("match");
+            populateAdminMatchSelectors(matchId);
+        }
+
+        // ================= ADMIN VIEW 3: ROSTER MANAGEMENT =================
+        function renderAdminRosterEditor() {
+            if (!adminDraft) return;
+            const tGrid = document.getElementById("admTeamsEditGrid");
+            const pTeamSel = document.getElementById("admPTeam");
+
+            tGrid.innerHTML = adminDraft.teams.map((t, idx) => `
+                <div class="p-3 rounded-xl bg-[#0f172a] border border-white/[0.07] space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">${t.emoji}</span>
+                        <input type="text" value="${esc(t.name)}" oninput="updateDraftTeam(${idx}, 'name', this.value)" class="flex-1 bg-[#131d31] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-xs font-display font-bold text-white">
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="text-slate-400">Ахлагч:</span>
+                        <input type="text" value="${esc(t.captain)}" oninput="updateDraftTeam(${idx}, 'captain', this.value)" class="flex-1 bg-[#131d31] border border-white/[0.08] rounded-lg px-2.5 py-1 text-xs text-slate-200">
+                    </div>
+                </div>
+            `).join("");
+
+            const curTeam = pTeamSel.value || "t1";
+            pTeamSel.innerHTML = adminDraft.teams.map(t => `<option value="${t.id}">${t.emoji} ${esc(t.name)}</option>`).join("");
+            pTeamSel.value = curTeam;
+
+            renderDraftPlayersList();
+        }
+
+        function updateDraftTeam(idx, field, val) {
+            if (!adminDraft?.teams[idx]) return;
+            adminDraft.teams[idx][field] = val;
+            markDraftDirty(true);
+            if (field === "name") {
+                const pTeamSel = document.getElementById("admPTeam");
+                if (pTeamSel) {
+                    const cur = pTeamSel.value;
+                    pTeamSel.innerHTML = adminDraft.teams.map(t => `<option value="${t.id}">${t.emoji} ${esc(t.name)}</option>`).join("");
+                    pTeamSel.value = cur;
+                }
+                renderDraftPlayersList();
+                renderAdminScheduleEditor();
+                populateAdminMatchSelectors(getDraftMatch()?.id);
+            }
+        }
+
+        function playerHasSeasonStats(playerId) {
+            if (!adminDraft) return false;
+            return adminDraft.matches.some(m =>
+                (m.goals || []).some(g => String(g.playerId) === String(playerId)) ||
+                (m.cards || []).some(c => String(c.playerId) === String(playerId))
+            );
+        }
+
+        function renderDraftPlayersList() {
+            if (!adminDraft) return;
+            const container = document.getElementById("admRosterItems");
+            const countLabel = document.getElementById("admRosterTotalLabel");
+            const q = (document.getElementById("admRosterFilterInput")?.value || "").toLowerCase().trim();
+
+            const activeCount = adminDraft.players.filter(p => !p.isLeft).length;
+            const leftCount = adminDraft.players.length - activeCount;
+            countLabel.textContent = `Нийт ${activeCount} идэвхтэй${leftCount > 0 ? ` • ${leftCount} гарсан` : ""}`;
+
+            const list = adminDraft.players.filter(p =>
+                !q ||
+                p.name.toLowerCase().includes(q) ||
+                formatPlayerShortName(p.name).toLowerCase().includes(q) ||
+                String(p.number).toLowerCase().includes(q) ||
+                (p.department || "").toLowerCase().includes(q) ||
+                (p.job || "").toLowerCase().includes(q)
+            );
+
+            container.innerHTML = list.map(p => {
+                const t = getTeamById(p.teamId, adminDraft);
+                const hasStats = playerHasSeasonStats(p.id);
+                const deptJob = [p.department, p.job].filter(Boolean).join(" • ");
+                return `
+                    <div class="py-2.5 px-2 flex items-center justify-between gap-2 text-xs ${p.isLeft ? "opacity-70" : ""}">
+                        <div class="min-w-0">
+                            <div>
+                                <span class="font-display font-bold ${p.isLeft ? "text-slate-400 line-through" : "text-white"}">${t.emoji} #${esc(p.number)} ${esc(formatPlayerShortName(p.name))}</span>
+                                <span class="ml-1 text-[11px] text-slate-400">(${esc(p.name)})</span>
+                                ${p.isCaptain && !p.isLeft ? `<span class="ml-1 text-[10px] text-amber-400 font-bold">(C)</span>` : ""}
+                                ${p.isLeft ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-display font-bold">Гарсан</span>` : ""}
+                                <span class="ml-2 text-[11px] text-emerald-400">${esc(p.position)}</span>
+                            </div>
+                            ${deptJob ? `<div class="text-[11px] text-slate-400 mt-0.5">${esc(deptJob)}</div>` : ""}
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="loadDraftPlayerForEdit('${p.id}')" class="px-2.5 py-1 rounded-lg bg-[#0f172a] border border-white/[0.08] text-slate-300 hover:text-emerald-400 font-semibold">Засах</button>
+                            ${p.isLeft ? `
+                                <button type="button" onclick="restoreDraftPlayer('${p.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 font-semibold" title="Багт буцаан оруулах">Буцаах</button>
+                                ${!hasStats ? `<button type="button" onclick="permanentlyDeleteDraftPlayer('${p.id}')" class="px-2 py-1 rounded-lg text-rose-400 hover:bg-rose-500/15 font-semibold" title="Статистикгүй тул бүрмөсөн устгах">Бүр устгах</button>` : ""}
+                            ` : `
+                                <button type="button" onclick="removeDraftPlayer('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/25 font-semibold" title="Устгах (Улирал дуустал 'Гарсан' төлөвтэй үлдэнэ)">🗑️ Устгах</button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function loadDraftPlayerForEdit(playerId) {
+            const p = getPlayerById(playerId, adminDraft);
+            if (!p) return;
+            document.getElementById("admEditPlayerId").value = p.id;
+            document.getElementById("admPName").value = p.name;
+            document.getElementById("admPTeam").value = p.teamId;
+            document.getElementById("admPNumber").value = p.number;
+            document.getElementById("admPPos").value = p.position;
+            document.getElementById("admPDept").value = p.department || "";
+            document.getElementById("admPJob").value = p.job || "";
+            document.getElementById("admPCaptain").checked = Boolean(p.isCaptain);
+            document.getElementById("admPlayerFormHeading").textContent = `Тоглогч засах: ${formatPlayerShortName(p.name)}`;
+            document.getElementById("admPApplyBtn").textContent = "Өөрчлөлт оруулах";
+            document.getElementById("admCancelEditPlayer").classList.remove("hidden");
+        }
+
+        function resetDraftPlayerForm() {
+            document.getElementById("admEditPlayerId").value = "";
+            document.getElementById("admPName").value = "";
+            document.getElementById("admPNumber").value = "";
+            document.getElementById("admPDept").value = "";
+            document.getElementById("admPJob").value = "";
+            document.getElementById("admPCaptain").checked = false;
+            document.getElementById("admPlayerFormHeading").textContent = "Шинэ тоглогч нэмэх";
+            document.getElementById("admPApplyBtn").textContent = "+ Жагсаалтад нэмэх";
+            document.getElementById("admCancelEditPlayer").classList.add("hidden");
+        }
+
+        function applyDraftPlayerForm() {
+            if (!adminDraft) return;
+            const editId = document.getElementById("admEditPlayerId").value;
+            const name = document.getElementById("admPName").value.trim();
+            const teamId = document.getElementById("admPTeam").value;
+            const number = document.getElementById("admPNumber").value.trim().replace(/^#/, "") || "-";
+            const position = document.getElementById("admPPos").value;
+            const department = document.getElementById("admPDept").value.trim();
+            const job = document.getElementById("admPJob").value.trim();
+            const isCaptain = document.getElementById("admPCaptain").checked;
+
+            if (!name) {
+                showToast("Тоглогчийн нэрийг оруулна уу", "error");
+                return;
+            }
+
+            if (editId) {
+                const idx = adminDraft.players.findIndex(p => String(p.id) === String(editId));
+                if (idx !== -1) {
+                    const prevTeamId = adminDraft.players[idx].teamId;
+                    adminDraft.players[idx] = { ...adminDraft.players[idx], name, teamId, number, position, department, job, isCaptain };
+                    syncTeamCaptainFromPlayers(adminDraft, prevTeamId);
+                    syncTeamCaptainFromPlayers(adminDraft, teamId);
+                }
+            } else {
+                adminDraft.players.push({
+                    id: `p_${Date.now()}`,
+                    teamId,
+                    name,
+                    number,
+                    position,
+                    department,
+                    job,
+                    isCaptain,
+                    isLeft: false
+                });
+                syncTeamCaptainFromPlayers(adminDraft, teamId);
+            }
+
+            resetDraftPlayerForm();
+            markDraftDirty(true);
+            renderAdminRosterEditor();
+            renderAdminMatchEditor();
+        }
+
+        function removeDraftPlayer(playerId) {
+            if (currentUser?.role !== "superadmin" || !adminDraft) return;
+            const p = getPlayerById(playerId, adminDraft);
+            if (!p) return;
+
+            askConfirmation(
+                `${formatPlayerShortName(p.name)} тоглогчийг устгах уу?`,
+                "Улирал дуустал Мэргэн буучид болон тоглолтын хүснэгтэд гоол, статистикийг нь хадгалж 'Гарсан' төлөвтэй харуулна.",
+                "Тийм, гарсан болгох",
+                () => {
+                    p.isLeft = true;
+                    p.isCaptain = false;
+                    syncTeamCaptainFromPlayers(adminDraft, p.teamId);
+                    markDraftDirty(true);
+                    renderAdminRosterEditor();
+                    renderAdminMatchEditor();
+                }
+            );
+        }
+
+        function restoreDraftPlayer(playerId) {
+            if (currentUser?.role !== "superadmin" || !adminDraft) return;
+            const p = getPlayerById(playerId, adminDraft);
+            if (!p) return;
+            p.isLeft = false;
+            markDraftDirty(true);
+            renderAdminRosterEditor();
+            renderAdminMatchEditor();
+        }
+
+        function permanentlyDeleteDraftPlayer(playerId) {
+            if (currentUser?.role !== "superadmin" || !adminDraft) return;
+            if (playerHasSeasonStats(playerId)) {
+                showToast("Энэ тоглогчид гоол/карт бүртгэгдсэн тул улирал дуустал устгах боломжгүй", "error");
+                return;
+            }
+            adminDraft.players = adminDraft.players.filter(p => String(p.id) !== String(playerId));
+            markDraftDirty(true);
+            renderAdminRosterEditor();
+            renderAdminMatchEditor();
+        }
+
+        // ================= ADMIN VIEW 4: WEB TEXTS & PRIZE DASHBOARD =================
+        function renderAdminTextsEditor() {
+            if (!adminDraft) return;
